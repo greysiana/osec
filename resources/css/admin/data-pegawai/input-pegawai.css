@@ -1,5 +1,5 @@
 .container-input-pegawai{
-    width: 50%;
+    width: 70%;
     border: 2px solid black;
     padding: 40px;
     border-radius: 10px;
@@ -18,9 +18,44 @@
 }
 .container-input-pegawai h2{
     text-align: center;
-    padding: 40px;
+    padding: 10px;
     font-weight: bold;
     font-size: 30px;
+}
+.container-input-pegawai .identitas h4{
+    font-weight: bold;
+}
+.container-input-pegawai .identitas, .container-input-pegawai .kepegawaian{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 20px;
+}
+.container-input-pegawai .form-group .input-tempat-lahir{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.container-input-pegawai .form-group .hasil-search{
+    border: 1px solid black;
+    position: absolute;
+    margin-top: 54px;
+    background-color: white;
+    cursor: pointer;
+}
+.container-input-pegawai .form-group .hasil-search div:hover{
+    background-color: navy;
+    color: white;
+}
+.container-input-pegawai h3{
+    font-weight: bold;
+}
+.container-input-pegawai form{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 .container-input-pegawai .form-group{
     display: flex;
@@ -58,7 +93,87 @@
 .container-input-pegawai .form-group label{
     width: 200px;
 }
+.container-input-pegawai .form-group span{
+    font-weight: bold;
+}
 
+.error-message{
+    display: block;
+    color: red;
+    margin-left: 285px;
+    text-align: left;
+    padding: 0;
+    background: none;
+    border: none;
+}
+.container-input-pegawai .kepegawaian .form-group .pwd{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+.container-input-pegawai .kepegawaian .form-group .pwd .mata{
+    position: relative;
+    width: 20px;
+    height: 20px;
+}
+.container-input-pegawai .kepegawaian .form-group .pwd .mata i{
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+}
+.container-input-pegawai .kepegawaian .form-group .pwd .mata #hidePassword{
+    display: none;
+}
+.container-input-pegawai .kepegawaian .form-group .pwd .mata #showPassword{
+    position: absolute;
+}
+.container-input-pegawai .kepegawaian .form-group .pwd .mata #hidePasswordConfirm{
+    display: none;
+}
+.container-input-pegawai .kepegawaian .form-group .pwd .mata #showPasswordConfirm{
+    position: absolute;
+}
+.container-input-pegawai .identitas .form-group .tempat-foto{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.container-input-pegawai .identitas .form-group small{
+    margin: 0;
+}
+.container-input-pegawai .identitas .form-group #foto{
+    width: 200px;
+}
+.container-input-pegawai .identitas .form-group .preview-foto{
+    width: 100px;
+    height: 150px;
+    border: 1px solid black;
+}
+.container-input-pegawai .kepegawaian .form-group .tempat-password{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.container-input-pegawai .kepegawaian .form-group .span-password{
+    margin-left: 8px;
+}
+.container-input-pegawai .identitas .form-group .tempat-provinsi{
+    display: flex;
+    flex-direction: column;
+}
+.container-input-pegawai .identitas .form-group .tempat-provinsi .hasil-provinsi{
+    position: absolute;
+    border: 1px solid black;
+    margin-top: 25px;
+    background: white;
+    cursor: pointer;
+}
+.container-input-pegawai .identitas .form-group .tempat-provinsi .hasil-provinsi div:hover{
+    background: navy;
+    color: white;
+}
 @media screen and (max-width: 768px) {
     .container-input-pegawai{
         width: 90%;
@@ -84,5 +199,17 @@
     }
     .container-input-pegawai .form-group label{
         width: 100%;
+    }
+    .container-input-pegawai .pemberitahuan{
+        margin: 0;
+    }
+    .error-message{
+        margin: 0;
+    }
+    .container-input-pegawai .identitas .keterangan_tempat_lahir{
+        margin: 0;
+    }
+    .container-input-pegawai .form-group .hasil-search{
+        margin-top: 74px;
     }
 }

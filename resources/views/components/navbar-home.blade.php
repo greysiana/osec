@@ -87,7 +87,7 @@
                         @csrf
                         <div class="username">
                             <label for="Username">Username</label>
-                            <input type="text" id="username" name="username" placeholder="Enter Username" required>
+                            <input type="text" id="username" name="username" placeholder="Enter Username" autocomplete="off" required>
                         </div>
                         <div class="password">
                             <label for="Password">Password</label>

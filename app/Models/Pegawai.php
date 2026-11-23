@@ -10,7 +10,10 @@ class Pegawai extends Model
     protected $primaryKey = 'id_pegawai';
     protected $fillable = [
         'nama',
+        'foto',
         'jenis_kelamin',
+        'tempat_lahir',
+        'tanggal_lahir',
         'id_jabatan',
         'kode_pegawai',
         'status_kepegawaian',

@@ -32,7 +32,7 @@ return new class extends Migration
             $table->unsignedBigInteger('id_jabatan');
             $table->foreign('id_jabatan')->references('id_jabatan')->on('jabatan')->onDelete('restrict');
             $table->enum('status_kepegawaian',['Tetap','Kontrak','Magang']);
-            $table->enum('status',['Aktif', 'Tidak Aktif']);
+            $table->enum('status',['Aktif', 'Nonaktif']);
             $table->date('tanggal_masuk');
             $table->string('username', 50)->unique();
             $table->string('password', 255);
