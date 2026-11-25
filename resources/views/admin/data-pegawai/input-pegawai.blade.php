@@ -42,23 +42,25 @@
                         @error('foto')
                             <small class="error-message">{{$message}}</small>
                         @enderror
-                        <div class="form-group">
-                            <label for="">Jenis Kelamin</label>
-                            <span>:</span>
-                            <div>
-                                <input type="radio" name="jenis_kelamin" value="Laki-laki" {{ old('jenis_kelamin') == 'Laki-laki' ? 'checked' : ''}}>
-                                <label for="" class="pilihan_jk">Laki-laki</label>
+                        <fieldset class="fieldset-jk">
+                            <legend class="judul_jk">Jenis Kelamin</legend>
+                            <span class="span_jk">:</span>
+                            <div class="pilihan-jk-container">
+                                <div>
+                                    <input type="radio" name="jenis_kelamin" id="laki-laki" value="Laki-laki" {{ old('jenis_kelamin') == 'Laki-laki' ? 'checked' : ''}}>
+                                    <label for="laki-laki" class="pilihan_jk">Laki-laki</label>
+                                </div>
+                                <div>
+                                    <input type="radio" name="jenis_kelamin" id="perempuan" value="Perempuan" {{ old('jenis_kelamin') == 'Perempuan' ? 'checked' : ''}}>
+                                    <label for="perempuan" class="pilihan_jk">Perempuan</label>
+                                </div>
                             </div>
-                            <div>
-                                <input type="radio" name="jenis_kelamin" value="Perempuan" {{ old('jenis_kelamin') == 'Perempuan' ? 'checked' : ''}}>
-                                <label for="" class="pilihan_jk">Perempuan</label>
-                            </div>
-                        </div>
+                        </fieldset>
                         @error('jenis_kelamin')
                                 <small class="error-message">{{$message}}</small>
                         @enderror
                         <div class="form-group">
-                            <label for="">Tempat Lahir</label>
+                            <label for="tempat_lahir">Tempat Lahir</label>
                             <span>:</span>
                             <div class="input-tempat-lahir">
                                 <small class="keterangan_tempat_lahir">Ketik minimal 2 huruf untuk menampilkan nama daerah.</small>
@@ -68,20 +70,29 @@
                         </div>
                         <small class="error-message" id="errorTempatLahir"></small>
                         <div class="form-group">
-                            <label for="">Tanggal Lahir</label>
+                            <label for="tanggal_lahir">Tanggal Lahir</label>
                             <span>:</span>
-                            <input type="date" name="tanggal_lahir">
+                            <input type="date" id="tanggal_lahir" name="tanggal_lahir">
                         </div>
                         @error('tanggal_lahir')
                             <small class="error-message">{{$message}}</small>
                         @enderror
                         <h4>Alamat Tinggal Sekarang</h4>
                         <div class="form-group">
-                            <label for="">Provinsi</label>
+                            <label for="provinsi">Provinsi</label>
                             <span>:</span>
                             <div class="tempat-provinsi">
-                                <input type="text" name="provinsi" id="provinsi" placeholder="Masukan nama provinsi" autocomplete="off" required>
+                                <input type="text" name="provinsi" id="provinsi" value="{{old('provinsi')}}" placeholder="Masukan nama provinsi." autocomplete="off" required>
+                                <input type="hidden" name="id_provinsi" id="idProvinsi" value="{{old('id_provinsi')}}">
                                 <div class="hasil-provinsi" id="hasilProvinsi"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="kotaKabupaten">Kota / Kabupaten</label>
+                            <span>:</span>
+                            <div class="tempat-kota">
+                                <input type="text" name="kota_kabupaten" id="kotaKabupaten" value="{{old('kota_kabupaten')}}" placeholder="Pilih provinsi terlebih dahulu" autocomplete="off" disable required>
+                                <div class="hasil-kota" id="hasilKota"></div>
                             </div>
                         </div>
                     </div>
@@ -92,47 +103,89 @@
                     <div class="kepegawaian">
                         <h3>D. Data Kepegawaian</h3>
                         <div class="form-group">
-                            <label for="">Jabatan</label>
-                            <span>:</span>
-                            <select name="id_jabatan" id="id_jabatan">
-                                <option value="">-- Pilih Jabatan --</option>
-                                @foreach($jabatan as $data)
-                                    <option value="{{$data->id_jabatan}}" {{old('id_jabatan') == $data->id_jabatan ? 'selected' : ''}}>
-                                        {{$data->nama_jabatan}}
-                                    </option>
-                                @endforeach
-                            </select>
+                            <label for="toggleJabatan">Jabatan</label>
+                            <span class="span_status">:</span>
+                            <div class="custom-combobox" id="comboboxJabatan">
+                                <input type="hidden" name="id_jabatan" id="idJabatan" value="{{old('id_jabatan')}}">
+                                <button type="button" class="combobox-toggle" id="toggleJabatan">
+                                    <span id="teksJabatan">
+                                        @if(old('id_jabatan'))
+                                            {{$jabatan->firstWhere('id_jabatan', old('id_jabatan'))?->nama_jabatan ?? '-- Pilih Jabatan --'}}
+                                        @else
+                                            -- Pilih Jabatan --
+                                        @endif
+                                    </span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+                                <div class="combobox-options" id="pilihanJabatan">
+                                    @foreach($jabatan as $item)
+                                        <div class="comboboxJabatan-option" data-value="{{$item->id_jabatan}}">
+                                            {{$item->nama_jabatan}}
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
                         </div>
                         @error('id_jabatan')
                             <small class="error-message">{{$message}}</small>
                         @enderror
                         <div class="form-group">
-                            <label for="">Status Kepegawaian</label>
-                            <span>:</span>
-                            <select name="status_kepegawaian" id="status_kepegawaian">
-                                <option value="">-- Pilih Status Kepegawaian --</option>
-                                <option value="tetap" {{old('status_kepegawaian') == 'tetap' ? 'selected' : ''}}>Pegawai Tetap</option>
-                                <option value="kontrak" {{old('status_kepegawaian') == 'kontrak' ? 'selected' : ''}}>Pegawai Kontrak</option>
-                                <option value="magang" {{old('status_kepegawaian') == 'magang' ? 'selected' : ''}}>Pegawai Magang</option>
-                            </select>
+                            <label for="toggleStatusKepegawaian">Status Pegawai</label>
+                            <span class="span_status">:</span>
+                            <div class="custom-combobox" id="comboboxStatusKepegawaian">
+                                <input type="hidden" name="status_kepegawaian" id="statusKepegawaian" value="{{old('status_kepegawaian')}}">
+                                <button type="button" class="combobox-toggle" id="toggleStatusKepegawaian">
+                                    <span id="teksStatusKepegawaian">
+                                        @if(old('status_kepegawaian') == 'tetap')
+                                            Pegawai Tetap 
+                                        @elseif(old('status_kepegawaian') == 'kontrak')
+                                            Pegawai Kontrak 
+                                        @elseif(old('status_kepegawaian') == 'magang')
+                                            Pegawai Magang 
+                                        @else 
+                                            -- Pilihan Status Kepegawaian -- 
+                                        @endif
+                                    </span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+                                <div class="combobox-options" id="pilihanStatusKepegawaian">
+                                    <div class="comboboxKepegawaian-option" data-value="tetap">Pegawai Tetap</div>
+                                    <div class="comboboxKepegawaian-option" data-value="kontrak">Pegawai Kontrak</div>
+                                    <div class="comboboxKepegawaian-option" data-value="magang">Pegawai Magang</div>
+                                </div>
+                            </div>
                         </div>
                         @error('status_kepegawaian')
                             <small class="error-message">{{$message}}</small>
                         @enderror
                         <div class="form-group">
-                            <label for="">Status</label>
-                            <span>:</span>
-                            <select name="status" id="status">
-                                <option value="">-- Pilih Status --</option>
-                                <option value="aktif" {{old('status') == 'aktif' ? 'selected' : ''}}>Aktif</option>
-                                <option value="nonaktif" {{old('status') == 'nonaktif' ? 'selected' : ''}}>Nonaktif</option>
-                            </select>
+                            <label for="toggleStatus">Status</label>
+                            <span class="span_status">:</span>
+                            <div class="custom-combobox" id="comboboxStatus">
+                                <input type="hidden" name="status" id="status" value="{{old('status')}}">
+                                <button type="button" class="combobox-toggle" id="toggleStatus">
+                                    <span id="teksStatus">
+                                        @if(old('status') == 'aktif') 
+                                            Aktif 
+                                        @elseif(old('status') == 'nonaktif') 
+                                            Nonaktif
+                                        @else
+                                            -- Pilih Status --
+                                        @endif
+                                    </span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+                                <div class="combobox-options" id="pilihanStatus">
+                                    <div class="combobox-option" data-value="aktif">Aktif</div>
+                                    <div class="combobox-option" data-value="nonaktif">Nonaktif</div>
+                                </div>
+                            </div>
                         </div>
                         @error('status')
                             <small class="error-message">{{$message}}</small>
                         @enderror
                         <div class="form-group">
-                            <label for="">Tanggal Masuk</label>
+                            <label for="tanggal_masuk">Tanggal Masuk</label>
                             <span>:</span>
                             <input type="date" name="tanggal_masuk" id="tanggal_masuk" value="{{old('tanggal_masuk')}}">
                         </div>
@@ -140,7 +193,7 @@
                             <small class="error-message">{{$message}}</small>
                         @enderror        
                         <div class="form-group">
-                            <label for="">Password</label>
+                            <label for="password">Password</label>
                             <span class="span-password">:</span>
                             <div class="tempat-password">
                                 <small class="pemberitahuan">Password minimal 8 karakter dengan minimal 1 huruf besar dan minimal 1 tanda baca.</small>  
@@ -157,7 +210,7 @@
                                 <small class="error-message">{{$message}}</small>
                         @enderror
                         <div class="form-group">
-                            <label for="">Konfirmasi Password</label>
+                            <label for="password_confirmation">Konfirmasi Password</label>
                             <span>:</span>
                             <div class="pwd">
                                 <input type="password" name="password_confirmation" id="password_confirmation" required>

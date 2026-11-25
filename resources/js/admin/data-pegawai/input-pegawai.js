@@ -120,8 +120,12 @@ hidePasswordConfirm.addEventListener('click', function(){
 document.addEventListener('DOMContentLoaded', function(){
     const provinsi = document.getElementById('provinsi');
     const hasilProvinsi = document.getElementById('hasilProvinsi');
-    let dataProvinsi = [];
+    const idProvinsi = document.getElementById('idProvinsi');
+    const kotaKabupaten = document.getElementById('kotaKabupaten');
+    const hasilKota = document.getElementById('hasilKota');
 
+    let dataProvinsi = [];
+    let daftarKota = [];
     fetch('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')
     .then(function(response){
         return response.json();
@@ -137,23 +141,168 @@ document.addEventListener('DOMContentLoaded', function(){
     provinsi.addEventListener('input', function(){
         const keyword = this.value.toLowerCase().trim();
         hasilProvinsi.innerHTML = '';
+        idProvinsi.value = '';
+        kotaKabupaten.value = '';
+        kotaKabupaten.disable = true;
+        kotaKabupaten.placeholder = 'Pilih provinsi terlebih dahulu.';
+        daftarKota = [];
+        hasilKota.innerHTML = '';
+
         if(keyword === ''){
-            return
+            return;
         }
+
         const hasil = dataProvinsi.filter(function(item){
             return item.name.toLowerCase().includes(keyword);
         });
+
         hasil.forEach(function(item){
             const pilihan = document.createElement('div');
             pilihan.textContent = item.name;
             pilihan.addEventListener('click', function(){
                 provinsi.value = item.name;
+                idProvinsi.value = item.id;
                 hasilProvinsi.innerHTML = '';
+                //Mengambil kota berdasarkan provinsi
+                ambilKota(item.id);
             });
             hasilProvinsi.appendChild(pilihan);
         });
     });
+
+    function ambilKota(idProvinsi){
+        fetch('https://www.emsifa.com/api-wilayah-indonesia/api/regencies/' + idProvinsi + '.json')
+        .then(function(response){
+            return response.json();
+        })
+        .then(function(data){
+            daftarKota = data;
+            kotaKabupaten.disable = false;
+            kotaKabupaten.placeholder = 'Masukan nama kota/kabupaten';
+            console.log('Data kota berhasil diambil:', data);
+        })
+        .catch(function(error){
+            console.error('Gagal mengambil data kota:', error);
+        });
+    }
+
+    kotaKabupaten.addEventListener('input', function(){
+        const keyword = this.value.toLowerCase().trim();
+        hasilKota.innerHTML = '';
+        if(keyword === ''){
+            return;
+        }
+        const hasil = daftarKota.filter(function(item){
+            return item.name.toLowerCase().includes(keyword);
+        });
+
+        hasil.forEach(function(item){
+            const pilihan = document.createElement('div');
+            pilihan.textContent = item.name;
+            pilihan.addEventListener('click', function(){
+                kotaKabupaten.value = item.name;
+                hasilKota.innerHTML = '';
+            });
+            hasilKota.appendChild(pilihan);
+        });
+    });
+
+    document.addEventListener('click', function(event){
+        if(!provinsi.parentElement.contains(event.target)){
+            hasilProvinsi.innerHTML = '';
+        }
+        if(!kotaKabupaten.parentElement.contains(event.target)){
+            hasilKota.innerHTML = '';
+        }
+    });
 });
 
 
+document.addEventListener('DOMContentLoaded', function(){
+    const combobox = document.getElementById('comboboxStatus');
+    const toggleStatus = document.getElementById('toggleStatus');
+    const teksStatus = document.getElementById('teksStatus');
+    const pilihanStatus = document.getElementById('pilihanStatus');
+    const inputStatus = document.getElementById('status');
+
+    toggleStatus.addEventListener('click', function(){
+        combobox.classList.toggle('active');
+    });
+
+    const daftarPilihan = pilihanStatus.querySelectorAll('.combobox-option');
+
+    daftarPilihan.forEach(function(pilihan){
+        pilihan.addEventListener('click', function(){
+            const value = this.dataset.value;
+            const label = this.textContent.trim();
+            inputStatus.value = value;
+            teksStatus.textContent = label;
+            combobox.classList.remove('active');
+        });
+    });
+
+    document.addEventListener('click', function(event){
+        if(!combobox.contains(event.target)){
+            combobox.classList.remove('active');
+        }
+    });
+});
+
+
+document.addEventListener('DOMContentLoaded', function(){
+    const comboboxStatusKepegawaian = document.getElementById('comboboxStatusKepegawaian');
+    const toggleStatusKepegawaian = document.getElementById('toggleStatusKepegawaian');
+    const teksStatusKepegawaian = document.getElementById('teksStatusKepegawaian');
+    const pilihanStatusKepegawaian = document.getElementById('pilihanStatusKepegawaian');
+    const inputStatusKepegawaian = document.getElementById('statusKepegawaian');
+
+    toggleStatusKepegawaian.addEventListener('click', function(){
+        comboboxStatusKepegawaian.classList.toggle('active');
+    });
+
+    const daftarPilihanKepegawaian = pilihanStatusKepegawaian.querySelectorAll('.comboboxKepegawaian-option');
+
+    daftarPilihanKepegawaian.forEach(function(pilihan){
+        pilihan.addEventListener('click', function(){
+            const value = this.dataset.value;
+            const label = this.textContent.trim();
+            inputStatusKepegawaian.value = value;
+            teksStatusKepegawaian.textContent = label;
+            comboboxStatusKepegawaian.classList.remove('active');
+        });
+    });
+
+    document.addEventListener('click', function(event){
+        if(!comboboxStatusKepegawaian.contains(event.target)){
+            comboboxStatusKepegawaian.classList.remove('active');
+        }
+    });
+});
+
+
+document.addEventListener('DOMContentLoaded', function(){
+    const comboboxJabatan = document.getElementById('comboboxJabatan');
+    const toggleJabatan = document.getElementById('toggleJabatan');
+    const teksJabatan = document.getElementById('teksJabatan');
+    const pilihanJabatan = document.getElementById('pilihanJabatan');
+    const inputJabatan = document.getElementById('idJabatan');
+    toggleJabatan.addEventListener('click', function(){
+        comboboxJabatan.classList.toggle('active');
+    });
+    const daftarPilihan = pilihanJabatan.querySelectorAll('.comboboxJabatan-option');
+    daftarPilihan.forEach(function(pilihan){
+        pilihan.addEventListener('click', function(){
+            const value = this.dataset.value;
+            const label = this.textContent.trim();
+            inputJabatan.value = value;
+            teksJabatan.textContent = label;
+            comboboxJabatan.classList.remove('active');
+        });
+    });
+    document.addEventListener('click', function(event){
+        if(!comboboxJabatan.contains(event.target)){
+            comboboxJabatan.classList.remove('active');
+        }
+    });
+});
 

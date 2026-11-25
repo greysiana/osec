@@ -14,6 +14,7 @@ class Pegawai extends Model
         'jenis_kelamin',
         'tempat_lahir',
         'tanggal_lahir',
+        'provinsi',
         'id_jabatan',
         'kode_pegawai',
         'status_kepegawaian',

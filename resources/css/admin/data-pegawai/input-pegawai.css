@@ -163,16 +163,129 @@
     display: flex;
     flex-direction: column;
 }
+.container-input-pegawai .identitas .form-group .tempat-provinsi input{
+    width: 316px;
+}
+.container-input-pegawai .identitas .form-group .tempat-kota input{
+    width: 316px;
+}
+.container-input-pegawai .identitas .form-group .tempat-kota .hasil-kota{
+    position: absolute;
+    background: white;
+    border: 1px solid black;
+    z-index: 1002;
+    cursor: pointer;
+    margin-top: 1px;
+}
 .container-input-pegawai .identitas .form-group .tempat-provinsi .hasil-provinsi{
     position: absolute;
     border: 1px solid black;
-    margin-top: 25px;
+    margin-top: 26px;
     background: white;
     cursor: pointer;
+    z-index: 1001;
 }
-.container-input-pegawai .identitas .form-group .tempat-provinsi .hasil-provinsi div:hover{
+.container-input-pegawai .identitas .form-group .tempat-provinsi .hasil-provinsi div:hover,
+.container-input-pegawai .identitas .form-group .tempat-kota .hasil-kota div:hover{
     background: navy;
     color: white;
+}
+.span_status{
+    margin-left: 75px;
+}
+.custom-combobox{
+    position: relative;
+    width: 100%;
+}
+.combobox-toggle{
+    width: 150px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid black;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    height: 20px;
+}
+#toggleStatusKepegawaian{
+    width: 250px;
+}
+#toggleJabatan{
+    width: 160px;
+}
+.combobox-toggle i{
+    transition: transform 0.2s;
+}
+
+.custom-combobox.active .combobox-toggle i{
+    transform: rotate(180deg);
+}
+.combobox-options, .comboboxKepegawaian-options{
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 150px;
+    background-color: white;
+    border: 1px solid black;
+    z-index: 1000;
+    cursor: pointer;
+}
+
+#pilihanStatusKepegawaian{
+    width: 260px;
+}
+.custom-combobox.active .combobox-options{
+    display: block;
+}
+.combobox-option:hover, .comboboxKepegawaian-option:hover, .comboboxJabatan-option:hover{
+    background-color: navy;
+    color: white;
+}
+.combobox-toggle #teksStatus, .combobox-toggle #teksStatusKepegawaian, .combobox-toggle #teksJabatan{
+    font-weight: normal;
+}
+.judul_jk, .span_jk{
+    font-weight: bold;
+}
+.judul_jk{
+    font-size: 16px !important;
+}
+.span_jk{
+    margin-left: 110px;
+}
+.fieldset-jk {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.fieldset-jk legend {
+    float: left;
+    width: 120px;
+    padding: 0;
+    font-size: 14px;
+}
+
+.pilihan-jk-container {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-left: 30px;
+}
+
+.pilihan-jk-container div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
 }
 @media screen and (max-width: 768px) {
     .container-input-pegawai{
@@ -212,4 +325,22 @@
     .container-input-pegawai .form-group .hasil-search{
         margin-top: 74px;
     }
-}
+    .combobox-toggle, .combobox-options{
+        width: 100% !important;
+    }
+    .combobox-toggle #teksStatus, .combobox-toggle #teksStatusKepegawaian, .combobox-toggle #teksJabatan{
+        display: inline;
+        font-size: 14px;
+    }
+    .span_jk{
+        display: none;
+    }
+    .fieldset-jk{
+        flex-direction: column;
+    }
+    .fieldset-jk legend.judul_jk, .pilihan-jk-container{
+        text-align: left !important;
+        margin-left: 0 !important;
+        margin-right: auto !important;
+    }
+} 
