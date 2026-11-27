@@ -57,9 +57,9 @@
     flex-direction: column;
     gap: 12px;
 }
-.container-input-pegawai .form-group{
-    display: flex;
-    flex-direction: row;
+.container-input-pegawai .form-group, .fieldset-jk{
+    display: grid;
+    grid-template-columns: 200px 10px 1fr;
     gap: 40px;
 }
 .container-input-pegawai .form-group label{
@@ -82,6 +82,9 @@
     margin-top: 40px;
     color: white;
     cursor: pointer;
+}
+.container-input-pegawai .identitas .form-group input, #foto, #provinsi, #kotaKabupaten, #password, #password_confirmation{
+    width: 100%;
 }
 .container-input-pegawai .form-group .pilihan_jk{
     font-weight: normal;
@@ -143,9 +146,6 @@
 .container-input-pegawai .identitas .form-group small{
     margin: 0;
 }
-.container-input-pegawai .identitas .form-group #foto{
-    width: 200px;
-}
 .container-input-pegawai .identitas .form-group .preview-foto{
     width: 100px;
     height: 150px;
@@ -156,9 +156,7 @@
     flex-direction: column;
     gap: 10px;
 }
-.container-input-pegawai .kepegawaian .form-group .span-password{
-    margin-left: 8px;
-}
+
 .container-input-pegawai .identitas .form-group .tempat-provinsi{
     display: flex;
     flex-direction: column;
@@ -189,9 +187,6 @@
 .container-input-pegawai .identitas .form-group .tempat-kota .hasil-kota div:hover{
     background: navy;
     color: white;
-}
-.span_status{
-    margin-left: 75px;
 }
 .custom-combobox{
     position: relative;
@@ -228,7 +223,7 @@
     position: absolute;
     top: 100%;
     left: 0;
-    width: 150px;
+    width: 100% !important;
     background-color: white;
     border: 1px solid black;
     z-index: 1000;
@@ -254,20 +249,6 @@
 .judul_jk{
     font-size: 16px !important;
 }
-.span_jk{
-    margin-left: 110px;
-}
-.fieldset-jk {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    border: none;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
-}
-
 .fieldset-jk legend {
     float: left;
     width: 120px;
@@ -277,9 +258,9 @@
 
 .pilihan-jk-container {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 25px;
-    margin-left: 30px;
+    gap: 20px;
 }
 
 .pilihan-jk-container div {
@@ -287,7 +268,10 @@
     align-items: center;
     gap: 5px;
 }
-@media screen and (max-width: 768px) {
+#toggleJabatan, #toggleStatusKepegawaian, #toggleStatus{
+    width: 100% !important;
+}
+@media screen and (max-width: 768px) and (max-width: 1024px) {
     .container-input-pegawai{
         width: 90%;
         margin: 0;
@@ -335,12 +319,14 @@
     .span_jk{
         display: none;
     }
-    .fieldset-jk{
-        flex-direction: column;
-    }
     .fieldset-jk legend.judul_jk, .pilihan-jk-container{
         text-align: left !important;
         margin-left: 0 !important;
         margin-right: auto !important;
+    }
+    .fieldset-jk{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
 } 

@@ -46,11 +46,11 @@
                             <legend class="judul_jk">Jenis Kelamin</legend>
                             <span class="span_jk">:</span>
                             <div class="pilihan-jk-container">
-                                <div>
+                                <div class="pilihan_button_jk">
                                     <input type="radio" name="jenis_kelamin" id="laki-laki" value="Laki-laki" {{ old('jenis_kelamin') == 'Laki-laki' ? 'checked' : ''}}>
                                     <label for="laki-laki" class="pilihan_jk">Laki-laki</label>
                                 </div>
-                                <div>
+                                <div class="pilihan_button_jk">
                                     <input type="radio" name="jenis_kelamin" id="perempuan" value="Perempuan" {{ old('jenis_kelamin') == 'Perempuan' ? 'checked' : ''}}>
                                     <label for="perempuan" class="pilihan_jk">Perempuan</label>
                                 </div>
@@ -104,7 +104,7 @@
                         <h3>D. Data Kepegawaian</h3>
                         <div class="form-group">
                             <label for="toggleJabatan">Jabatan</label>
-                            <span class="span_status">:</span>
+                            <span>:</span>
                             <div class="custom-combobox" id="comboboxJabatan">
                                 <input type="hidden" name="id_jabatan" id="idJabatan" value="{{old('id_jabatan')}}">
                                 <button type="button" class="combobox-toggle" id="toggleJabatan">
@@ -131,7 +131,7 @@
                         @enderror
                         <div class="form-group">
                             <label for="toggleStatusKepegawaian">Status Pegawai</label>
-                            <span class="span_status">:</span>
+                            <span>:</span>
                             <div class="custom-combobox" id="comboboxStatusKepegawaian">
                                 <input type="hidden" name="status_kepegawaian" id="statusKepegawaian" value="{{old('status_kepegawaian')}}">
                                 <button type="button" class="combobox-toggle" id="toggleStatusKepegawaian">
@@ -160,7 +160,7 @@
                         @enderror
                         <div class="form-group">
                             <label for="toggleStatus">Status</label>
-                            <span class="span_status">:</span>
+                            <span>:</span>
                             <div class="custom-combobox" id="comboboxStatus">
                                 <input type="hidden" name="status" id="status" value="{{old('status')}}">
                                 <button type="button" class="combobox-toggle" id="toggleStatus">

@@ -16,16 +16,16 @@
                     <div class="logo-text"> 
                         <h2>
                             <span class="kata">
-                                <span class="huruf-besar">O</span><span>ne</span>
+                                <span class="huruf-besar">O</span><span class="huruf-kecil">ne</span>
                             </span>
                             <span class="kata">
-                                <span class="huruf-besar">S</span><span>top</span>
+                                <span class="huruf-besar">S</span><span class="huruf-kecil">top</span>
                             </span>
                             <span class="kata">
-                                <span class="huruf-besar">E</span><span>ducation</span>
+                                <span class="huruf-besar">E</span><span class="huruf-kecil">ducation</span>
                             </span>
                             <span class="kata">
-                                <span class="huruf-besar">C</span><span>entre</span>
+                                <span class="huruf-besar">C</span><span class="huruf-kecil">entre</span>
                             </span>
                         </h2>
                     </div>
@@ -86,11 +86,11 @@
                     <form action="{{route('login.process')}}" method="POST">
                         @csrf
                         <div class="username">
-                            <label for="Username">Username</label>
+                            <label for="username">Username</label>
                             <input type="text" id="username" name="username" placeholder="Enter Username" autocomplete="off" required>
                         </div>
                         <div class="password">
-                            <label for="Password">Password</label>
+                            <label for="password">Password</label>
                             <input type="password" id="password" name="password" placeholder="Enter Password" required>
                         </div>
                         <button type="submit">Login</button>
