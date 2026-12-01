@@ -160,6 +160,7 @@
 .container-input-pegawai .identitas .form-group .tempat-provinsi{
     display: flex;
     flex-direction: column;
+    gap: 10px;
 }
 .container-input-pegawai .identitas .form-group .tempat-provinsi input{
     width: 316px;
@@ -178,7 +179,7 @@
 .container-input-pegawai .identitas .form-group .tempat-provinsi .hasil-provinsi{
     position: absolute;
     border: 1px solid black;
-    margin-top: 26px;
+    margin-top: 54px;
     background: white;
     cursor: pointer;
     z-index: 1001;
@@ -271,7 +272,10 @@
 #toggleJabatan, #toggleStatusKepegawaian, #toggleStatus{
     width: 100% !important;
 }
-@media screen and (max-width: 768px) and (max-width: 1024px) {
+.pesan-error{
+    color: red;
+}
+@media screen and (max-width: 768px) {
     .container-input-pegawai{
         width: 90%;
         margin: 0;
@@ -301,9 +305,6 @@
         margin: 0;
     }
     .error-message{
-        margin: 0;
-    }
-    .container-input-pegawai .identitas .keterangan_tempat_lahir{
         margin: 0;
     }
     .container-input-pegawai .form-group .hasil-search{

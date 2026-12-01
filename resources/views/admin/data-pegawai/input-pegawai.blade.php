@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>OSEC - Information System</title>
         <link rel="icon" type="image/png" href="{{asset('logo_osec.png')}}">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
         @vite(['resources/css/app.css','resources/js/admin/data-pegawai/input-pegawai'])
     </head>
@@ -16,7 +17,7 @@
                     </a>
                     <h2>Input Data Pegawai</h2>
                 </div>
-                <form action="{{route('pegawai.store')}}" method="POST" enctype="multipart/form-data">
+                <form action="{{route('pegawai.store')}}" method="POST" enctype="multipart/form-data" novalidate>
                      @csrf
                     <div class="identitas">
                         <h3>A. Data Identitas</h3>
@@ -65,6 +66,7 @@
                             <div class="input-tempat-lahir">
                                 <small class="keterangan_tempat_lahir">Ketik minimal 2 huruf untuk menampilkan nama daerah.</small>
                                 <input type="text" name="tempat_lahir" id="tempat_lahir" value="{{old('tempat_lahir')}}" placeholder="Masukkan tempat lahir.." autocomplete="off" required>
+                                <input type="hidden" name="tempat_lahir_dipilih" id="tempat_lahir_dipilih" value="{{old('tempat_lahir_dipilih')}}">
                                 <div class="hasil-search" id="hasilTempatLahir"></div>
                             </div>
                         </div>
@@ -72,7 +74,7 @@
                         <div class="form-group">
                             <label for="tanggal_lahir">Tanggal Lahir</label>
                             <span>:</span>
-                            <input type="date" id="tanggal_lahir" name="tanggal_lahir">
+                            <input type="text" id="tanggal_lahir" name="tanggal_lahir" value="{{old('tanggal_lahir')}}" placeholder="DD/MM/YYYY" autocomplete="off">
                         </div>
                         @error('tanggal_lahir')
                             <small class="error-message">{{$message}}</small>
@@ -82,17 +84,21 @@
                             <label for="provinsi">Provinsi</label>
                             <span>:</span>
                             <div class="tempat-provinsi">
-                                <input type="text" name="provinsi" id="provinsi" value="{{old('provinsi')}}" placeholder="Masukan nama provinsi." autocomplete="off" required>
+                                <small class="keterangan_tempat_provinsi">Ketik beberapa huruf, kemudian pilih nama provinsi.</small>
+                                <input type="text" name="provinsi" id="provinsi" value="{{old('provinsi')}}" placeholder="Ketik dan pilih nama provinsi." autocomplete="off" required>
                                 <input type="hidden" name="id_provinsi" id="idProvinsi" value="{{old('id_provinsi')}}">
                                 <div class="hasil-provinsi" id="hasilProvinsi"></div>
+                                <small class="pesan-error" id="errorProvinsi"></small>
                             </div>
                         </div>
                         <div class="form-group">
                             <label for="kotaKabupaten">Kota / Kabupaten</label>
                             <span>:</span>
                             <div class="tempat-kota">
-                                <input type="text" name="kota_kabupaten" id="kotaKabupaten" value="{{old('kota_kabupaten')}}" placeholder="Pilih provinsi terlebih dahulu" autocomplete="off" disable required>
+                                <input type="text" name="kota_kabupaten" id="kotaKabupaten" value="{{old('kota_kabupaten')}}" placeholder="Pilih provinsi terlebih dahulu." autocomplete="off" disable required>
+                                <input type="hidden" name="id_kabupaten" id="idKabupaten" value="{{old('id_kabupaten')}}">
                                 <div class="hasil-kota" id="hasilKota"></div>
+                                <small class="pesan-error" id=errorKota></small>
                             </div>
                         </div>
                     </div>
@@ -187,7 +193,7 @@
                         <div class="form-group">
                             <label for="tanggal_masuk">Tanggal Masuk</label>
                             <span>:</span>
-                            <input type="date" name="tanggal_masuk" id="tanggal_masuk" value="{{old('tanggal_masuk')}}">
+                            <input type="text" name="tanggal_masuk" id="tanggal_masuk" value="{{old('tanggal_masuk')}}" placeholder="DD/MM/YYYY" autocomplete="off">
                         </div>
                         @error('tanggal_masuk')
                             <small class="error-message">{{$message}}</small>
@@ -230,5 +236,8 @@
                     </div>
                 </form>
             </div>
+
+            <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+            <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
     </body>
 </html>

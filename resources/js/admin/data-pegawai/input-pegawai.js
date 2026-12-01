@@ -33,13 +33,17 @@ btnBatal.addEventListener('click', function(){
         select.selectedIndex = 0;
     });
 });
+
+
+
 document.addEventListener('DOMContentLoaded', function(){
     const inputTempat = document.getElementById('tempat_lahir');
     const hasilTempat = document.getElementById('hasilTempatLahir');
     const errorTempat = document.getElementById('errorTempatLahir');
     const form = document.querySelector('form');
+    const tempatDipilihInput = document.getElementById('tempat_lahir_dipilih');
     let daftarKota = [];
-    let tempatDipilih = false;
+
     fetch('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')
     .then(response=>response.json())
     .then(async provinsi => {
@@ -54,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function(){
     .catch(error => {console.error('Gagal mengambil data:', error); });
     inputTempat.addEventListener('input', function(){
         const keyword = this.value.toLowerCase();
-        tempatDipilih = false;
+        tempatDipilihInput.value = '';
         hasilTempat.innerHTML = '';
         if(keyword.length < 2){
             return;
@@ -68,7 +72,7 @@ document.addEventListener('DOMContentLoaded', function(){
             option.classList.add('item-search');
             option.addEventListener('click',function(){
                 inputTempat.value = kota;
-                tempatDipilih = true;
+                tempatDipilihInput.value = kota;
                 hasilTempat.innerHTML = '';
                 errorTempat.textContent = '';
                 inputTempat.classList.remove('input-error');
@@ -77,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function(){
         });
     });
     form.addEventListener('submit', function(event){
-        if(!tempatDipilih){
+        if(inputTempat.value.trim() === '' || inputTempat.value.trim() !== tempatDipilihInput.value.trim()){
             event.preventDefault();
             errorTempat.textContent = 'Tempat lahir harus dipilih dari daftar yang tersedia.';
             inputTempat.classList.add('input-error');
@@ -121,8 +125,11 @@ document.addEventListener('DOMContentLoaded', function(){
     const provinsi = document.getElementById('provinsi');
     const hasilProvinsi = document.getElementById('hasilProvinsi');
     const idProvinsi = document.getElementById('idProvinsi');
+    const errorProvinsi = document.getElementById('errorProvinsi');
     const kotaKabupaten = document.getElementById('kotaKabupaten');
     const hasilKota = document.getElementById('hasilKota');
+    const idKabupaten = document.getElementById('idKabupaten');
+    const errorKota = document.getElementById('errorKota');
 
     let dataProvinsi = [];
     let daftarKota = [];
@@ -140,10 +147,13 @@ document.addEventListener('DOMContentLoaded', function(){
 
     provinsi.addEventListener('input', function(){
         const keyword = this.value.toLowerCase().trim();
+
         hasilProvinsi.innerHTML = '';
         idProvinsi.value = '';
+
         kotaKabupaten.value = '';
-        kotaKabupaten.disable = true;
+        idKabupaten.value = '';
+        kotaKabupaten.disabled = true;
         kotaKabupaten.placeholder = 'Pilih provinsi terlebih dahulu.';
         daftarKota = [];
         hasilKota.innerHTML = '';
@@ -165,6 +175,7 @@ document.addEventListener('DOMContentLoaded', function(){
                 hasilProvinsi.innerHTML = '';
                 //Mengambil kota berdasarkan provinsi
                 ambilKota(item.id);
+                errorProvinsi.textContent = '';
             });
             hasilProvinsi.appendChild(pilihan);
         });
@@ -177,7 +188,7 @@ document.addEventListener('DOMContentLoaded', function(){
         })
         .then(function(data){
             daftarKota = data;
-            kotaKabupaten.disable = false;
+            kotaKabupaten.disabled = false;
             kotaKabupaten.placeholder = 'Masukan nama kota/kabupaten';
             console.log('Data kota berhasil diambil:', data);
         })
@@ -189,6 +200,8 @@ document.addEventListener('DOMContentLoaded', function(){
     kotaKabupaten.addEventListener('input', function(){
         const keyword = this.value.toLowerCase().trim();
         hasilKota.innerHTML = '';
+        idKabupaten.value = '';
+
         if(keyword === ''){
             return;
         }
@@ -202,6 +215,8 @@ document.addEventListener('DOMContentLoaded', function(){
             pilihan.addEventListener('click', function(){
                 kotaKabupaten.value = item.name;
                 hasilKota.innerHTML = '';
+                idKabupaten.value = item.id;
+                errorKota.textContent = '';
             });
             hasilKota.appendChild(pilihan);
         });
@@ -213,6 +228,39 @@ document.addEventListener('DOMContentLoaded', function(){
         }
         if(!kotaKabupaten.parentElement.contains(event.target)){
             hasilKota.innerHTML = '';
+        }
+    });
+
+    //Validasi form provinsi sebelum form dikirim
+    const form = provinsi.closest('form');
+    form.addEventListener('submit', function(event){
+        let valid = true;
+        if(idProvinsi.value === ''){
+            event.preventDefault();
+            errorProvinsi.textContent = 'Silahkan pilih provinsi dari daftar yang tersedia';
+            valid = false;
+        }else{
+            errorProvinsi.textContent = '';
+        }
+
+        if(idKabupaten.value === ''){
+            errorKota.textContent = 'Silahkan pilih kota / kabupaten dari yang tersedia';
+            if(valid){
+                kotaKabupaten.focus();
+            }
+            valid = false;
+        }else{
+            errorKota.textContent = '';
+        }
+
+        // Jika tidak valid
+        if(!valid){
+            event.preventDefault();
+            if(idProvinsi.value === ''){
+                provinsi.focus();
+            }else{
+                kotaKabupaten.focus();
+            }
         }
     });
 });
@@ -306,3 +354,35 @@ document.addEventListener('DOMContentLoaded', function(){
     });
 });
 
+document.addEventListener('DOMContentLoaded', function(){
+    const daftarTanggal = [
+        'tanggal_masuk',
+        'tanggal_lahir'
+    ];
+
+    daftarTanggal.forEach(function(id){
+        const inputTanggal = document.getElementById(id);
+        if(inputTanggal){
+            flatpickr(inputTanggal, {
+                locale: "id",
+                dateFormat: "Y-m-d",
+                altInput: true,
+                altFormat: "d/m/Y",
+                disableMobile: true,
+                position: "auto",
+                static: false,
+                appendTo: document.body,
+                allowInput: true,
+
+                onReady: function(selectedDates, dateStr, instance){
+                    // Simpan ID input asli
+                    const idAsli = instance.input.id;
+                    // Berikan ID asli kepada input yang terlihat
+                    instance.altInput.id = idAsli;
+                    // Berikan ID baru kepada input tersembunyi
+                    instance.input.id = idAsli + '_value';
+                }
+            });
+        }
+    });
+});
