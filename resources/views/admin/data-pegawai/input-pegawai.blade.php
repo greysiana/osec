@@ -3,6 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="csrf-token" content="{{csrf_token()}}">
+        <meta name="pegawai-upload-url" content="{{ route('pegawai.upload-temp') }}">
         <title>OSEC - Information System</title>
         <link rel="icon" type="image/png" href="{{asset('logo_osec.png')}}">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -26,18 +28,26 @@
                             <span>:</span>
                             <input type="text" id="nama" name="nama" value="{{old('nama')}}" placeholder="Masukan nama pegawai" maxlength="100" autocomplete="off" required>
                         </div>                     
-                        <div class="form-group" class="input-foto">
+                        <div class="form-group input-foto">
                             <label for="foto">Foto</label>
                             <span>:</span>
                             <div class="tempat-foto">
                                 <small class="keterangan_foto">Ukuran foto maksimal 2 MB.</small>
                                 <div class="preview-foto" id="previewFoto">
-                                    <img src=""
+                                    <img
+                                        src="{{ old('foto_temp') ? asset('storage/' . old('foto_temp')) : '' }}"
                                         id="gambarPreview"
                                         alt="Preview Foto"
-                                        style="display:none;">
+                                        style="{{ old('foto_temp') ? 'display:block;' : 'display:none;' }}"
+                                    >
                                 </div>
-                                <input type="file" name="foto" id="foto" accept="image/*">
+                                <div class="input-file-custom">
+                                    <label for="foto" class="tombol-pilih-foto">Choose File</label>
+                                    <span id="namaFileTerpilih">{{ old('foto_temp_name') ?: 'No file chosen' }}</span>
+                                </div>
+                                <input type="file" id="foto" accept="image/jpeg,image/png">
+                                <input type="hidden" name="foto_temp" id="fotoTemp" value="{{ old('foto_temp') }}">
+                                <input type="hidden" name="foto_temp_name" id="fotoTempName" value="{{ old('foto_temp_name') }}">
                             </div>
                         </div>
                         @error('foto')
@@ -193,7 +203,7 @@
                         <div class="form-group">
                             <label for="tanggal_masuk">Tanggal Masuk</label>
                             <span>:</span>
-                            <input type="text" name="tanggal_masuk" id="tanggal_masuk" value="{{old('tanggal_masuk')}}" placeholder="DD/MM/YYYY" autocomplete="off">
+                            <input class="tanggal_masuk" type="text" name="tanggal_masuk" id="tanggal_masuk" value="{{old('tanggal_masuk')}}" placeholder="DD/MM/YYYY" autocomplete="off">
                         </div>
                         @error('tanggal_masuk')
                             <small class="error-message">{{$message}}</small>

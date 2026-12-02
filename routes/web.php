@@ -18,7 +18,7 @@ Route::post('/login', [LoginController::class, 'login'])
 Route::get('/admin/data-pegawai', [PegawaiController::class, 'index'])->name('admin.data-pegawai');
 Route::get('/admin/data-pegawai/input-pegawai', [PegawaiController::class, 'create'])->name('pegawai.create');
 Route::post('/admin/data-pegawai/simpan-pegawai', [PegawaiController::class, 'store'])->name('pegawai.store');
-
+Route::post('/data-pegawai/upload-temp',[PegawaiController::class, 'uploadTemp'])->name('pegawai.upload-temp');
 // Logout
 Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');

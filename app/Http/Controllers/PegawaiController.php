@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use App\Models\Pegawai;
 use App\Models\Jabatan;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class PegawaiController extends Controller
 {
@@ -29,11 +30,31 @@ class PegawaiController extends Controller
         return view('admin.data-pegawai.input-pegawai', compact('jabatan'));
     }
 
+    public function uploadTemp(Request $request)
+        {
+            $request->validate([
+                'foto' => 'required|image|mimes:jpg,jpeg,png|max:2048',
+            ]);
+
+            // Simpan foto ke folder sementara
+            $path = $request->file('foto')->store('temp', 'public');
+
+            // Mengembalikan informasi foto ke JavaScript
+            return response()->json([
+                'success' => true,
+                'path' => $path,
+                'url' => asset('storage/' . $path),
+                'name' => $request->file('foto')->getClientOriginalName(),
+            ]);
+        }
+
+        
     public function store(Request $request)
     {
         $request->validate([
             'nama' => 'required|string|max:100',
-            'foto' => 'required|image|mimes:jpg,jpeg,png|max:2048',
+            'foto_temp' => 'required|string|starts_with:temp/',
+            'foto_temp_name' => 'required|string',
             'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
             'tempat_lahir' => 'required|string|max:100',
             'tanggal_lahir' => 'required|date',
@@ -71,14 +92,42 @@ class PegawaiController extends Controller
         $namaDepan = strtolower(explode(' ', trim($request->nama))[0]);
         $username = $namaDepan . str_pad($nomor,3,'0', STR_PAD_LEFT);
 
-        $namaFoto = null;
-        if($request->hasFile('foto')){
-            $namaFoto = $request->file('foto')->store('pegawai','public');
+            // 2. Ambil lokasi foto sementara
+        $fotoSementara = $request->foto_temp;
+
+        // 3. Pastikan file benar-benar tersedia
+        if (!Storage::disk('public')->exists($fotoSementara)) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'foto_temp' => 'Foto sementara tidak ditemukan. Silakan unggah kembali.'
+                ]);
         }
+
+        // 4. Ambil ekstensi foto
+        $ekstensi = pathinfo($fotoSementara, PATHINFO_EXTENSION);
+
+        // 5. Buat nama file baru
+        $namaFoto = \Illuminate\Support\Str::uuid() . '.' . $ekstensi;
+
+        // 6. Tentukan lokasi tujuan
+        $fotoTujuan = 'pegawai/' . $namaFoto;
+
+        // 7. Pindahkan foto dari temp ke pegawai
+        Storage::disk('public')->move($fotoSementara, $fotoTujuan);
+
+        // 8. Siapkan data pegawai
+        $data = $request->except([
+            'foto_temp',
+            'foto_temp_name'
+        ]);
+
+        $data['foto'] = $fotoTujuan;
+        
 
         Pegawai::create([
             'nama' => $request->nama,
-            'foto' => $namaFoto,
+            'foto' => $fotoTujuan,
             'jenis_kelamin' => $request->jenis_kelamin,
             'tempat_lahir' => $request->tempat_lahir,
             'tanggal_lahir' => $request->tanggal_lahir,

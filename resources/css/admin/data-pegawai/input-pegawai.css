@@ -275,6 +275,68 @@
 .pesan-error{
     color: red;
 }
+
+/* Tempat input foto */
+.tempat-foto {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Kolom Choose File dan nama foto */
+.input-file-custom {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 40px;
+    border: 1px solid #777;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Tombol Choose File */
+.tombol-pilih-foto {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    background: #eee;
+    border-right: 1px solid #777;
+    cursor: pointer;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* Kolom nama foto */
+#namaFileTerpilih {
+    flex: 1;
+    min-width: 0;
+    padding: 8px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+}
+
+/* Input file asli disembunyikan */
+#foto {
+    display: none;
+}
+
+.tanggal_masuk{
+    width: 100%;
+}
+
+@media screen and (min-width: 768px) and (max-width: 900px) {
+    .pilihan-jk-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
 @media screen and (max-width: 768px) {
     .container-input-pegawai{
         width: 90%;
@@ -330,4 +392,5 @@
         flex-direction: column;
         gap: 10px;
     }
+
 } 

@@ -386,3 +386,74 @@ document.addEventListener('DOMContentLoaded', function(){
         }
     });
 });
+
+document.addEventListener('DOMContentLoaded', function(){
+    const foto = document.getElementById('foto');
+    const gambarPreview = document.getElementById('gambarPreview');
+    const urlUpload = document.querySelector('meta[name="pegawai-upload-url"]').content;
+    const fotoTemp = document.getElementById('fotoTemp');
+    const fotoTempName = document.getElementById('fotoTempName');
+    const namaFileTerpilih = document.getElementById('namaFileTerpilih');
+
+    foto.addEventListener('change', function(){
+        const file = this.files[0];
+        if(!file){
+            return;
+        }
+
+        // Validasi jenis file
+        const tipeDiizinkan = ['image/jpeg', 'image/png'];
+
+        if(!tipeDiizinkan.includes(file.type)){
+            alert('Foto harus berformat JPG, JPEG, atau PNG.');
+            foto.value = '';
+            return;
+        }
+
+        // Validasi ukuran maksimal 2 MB
+        if(file.size > 2 * 1024 * 1024){
+            alert('Ukuran foto maksimal 2 MB.');
+            foto.value = '';
+            return;
+        }
+
+        // Menyiapkan data foto
+        const formData = new FormData();
+        formData.append('foto', file);
+
+        // Mengirim foto ke Laravel
+        fetch(urlUpload, {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector(
+                    'meta[name="csrf-token"]'
+                ).content,
+                'Accept': 'application/json'
+            },
+            body: formData
+        })
+
+        .then(function(response){
+            if(!response.ok){
+                throw new Error('Gagal mengunggah foto.');
+            }
+            return response.json();
+        })
+        
+        .then(function(data) {
+            if (data.success) {
+                fotoTemp.value = data.path;
+                fotoTempName.value = data.name;
+                gambarPreview.src = data.url;
+                gambarPreview.style.display = 'block';
+                namaFileTerpilih.textContent = data.name;
+                console.log('Foto berhasil diunggah:', data);
+            }
+        })
+
+        .catch(function(error) {
+            console.error('Upload foto gagal:', error);
+            alert(error.message);
+        });
+    });
+});
