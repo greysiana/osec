@@ -18,6 +18,9 @@ foto.addEventListener('change', function(){
 
 const btnBatal = document.getElementById('btnBatal');
 const form = document.querySelector('form');
+const namaFileTerpilih = document.getElementById('namaFileTerpilih');
+const fotoTemp = document.getElementById('fotoTemp');
+const fotoTempName = document.getElementById('fotoTempName');
 btnBatal.addEventListener('click', function(){
     form.reset();
     form.querySelectorAll('input').forEach(function(input){
@@ -32,8 +35,33 @@ btnBatal.addEventListener('click', function(){
     form.querySelectorAll('select').forEach(function(select){
         select.selectedIndex = 0;
     });
+    foto.value = '';
+    gambarPreview.src = '';
+    gambarPreview.style.display = 'none';
+    namaFileTerpilih.textContent = 'No file chosen';
+    fotoTemp.value = '';
+    fotoTempName.value = '';
 });
 
+
+document.addEventListener('DOMContentLoaded', function(){
+    const teksJabatan = document.getElementById('teksJabatan');
+    const teksStatusKepegawaian = document.getElementById('teksStatusKepegawaian');
+    const teksStatus = document.getElementById('teksStatus');
+    function ubahTeksJabatan(){
+        if(window.innerWidth >= 770 && window.innerWidth <= 928){
+            teksJabatan.textContent = teksJabatan.dataset.mobile;
+            teksStatusKepegawaian.textContent = teksStatusKepegawaian.dataset.mobile;
+            teksStatus.textContent = teksStatus.dataset.mobile;
+        }else{
+            teksJabatan.textContent = teksJabatan.dataset.desktop;
+            teksStatusKepegawaian.textContent = teksStatusKepegawaian.dataset.desktop;
+            teksStatus.textContent = teksStatus.dataset.desktop;
+        }
+    }
+    ubahTeksJabatan();
+    window.addEventListener('resize', ubahTeksJabatan);
+});
 
 
 document.addEventListener('DOMContentLoaded', function(){
@@ -130,9 +158,14 @@ document.addEventListener('DOMContentLoaded', function(){
     const hasilKota = document.getElementById('hasilKota');
     const idKabupaten = document.getElementById('idKabupaten');
     const errorKota = document.getElementById('errorKota');
+    const kecamatan = document.getElementById('kecamatan');
+    const hasilKecamatan = document.getElementById('hasilKecamatan');
+    const idKecamatan = document.getElementById('idKecamatan');
+    const errorKecamatan = document.getElementById('errorKecamatan');
 
     let dataProvinsi = [];
     let daftarKota = [];
+    let daftarKecamatan = [];
     fetch('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')
     .then(function(response){
         return response.json();
@@ -157,6 +190,13 @@ document.addEventListener('DOMContentLoaded', function(){
         kotaKabupaten.placeholder = 'Pilih provinsi terlebih dahulu.';
         daftarKota = [];
         hasilKota.innerHTML = '';
+
+        kecamatan.value = '';
+        idKecamatan.value = '';
+        kecamatan.disabled = true;
+        kecamatan.placeholder = 'Pilih kota atau kabupaten terlebih dahulu';
+        daftarKecamatan = [];
+        hasilKecamatan.innerHTML = '';
 
         if(keyword === ''){
             return;
@@ -202,6 +242,13 @@ document.addEventListener('DOMContentLoaded', function(){
         hasilKota.innerHTML = '';
         idKabupaten.value = '';
 
+        kecamatan.value = '';
+        idKecamatan.value = '';
+        kecamatan.disabled = true;
+        kecamatan.placeholder = "Pilih kota atau kabupaten terlebih dahulu. ";
+        daftarKecamatan = [];
+        kecamatan.innerHTML = '';
+
         if(keyword === ''){
             return;
         }
@@ -217,18 +264,56 @@ document.addEventListener('DOMContentLoaded', function(){
                 hasilKota.innerHTML = '';
                 idKabupaten.value = item.id;
                 errorKota.textContent = '';
+                console.log('ID Kabupaten : ', item.id);
+                ambilKecamatan(item.id);
             });
             hasilKota.appendChild(pilihan);
         });
     });
 
-    document.addEventListener('click', function(event){
-        if(!provinsi.parentElement.contains(event.target)){
-            hasilProvinsi.innerHTML = '';
+    function ambilKecamatan(idKabupaten){
+        fetch('https://www.emsifa.com/api-wilayah-indonesia/api/districts/' + idKabupaten + '.json')
+        .then(function(response){
+            return response.json();
+        })
+        .then(function(data){
+            console.log('Seluruh responss : ', data);
+            console.log('Daftar kecamatan : ', data.data);
+            daftarKecamatan = data;
+            console.log('Apakah berbentuk Array : ', Array.isArray(daftarKecamatan));
+            kecamatan.disabled = false;
+            kecamatan.placeholder = "Masukan nama kecamatan.";
+        })
+        .catch(function(error){
+            console.log('Data kecamatan gagal diambil : ', error);
+        });
+    }
+
+    kecamatan.addEventListener('input', function(){
+        const keyword = this.value.toLowerCase().trim();
+        hasilKecamatan.innerHTML = '';
+        idKecamatan.value = '';
+
+        if(keyword === ''){
+            return;
         }
-        if(!kotaKabupaten.parentElement.contains(event.target)){
-            hasilKota.innerHTML = '';
-        }
+
+        const hasil = daftarKecamatan.filter(function(item){
+            return item.name.toLowerCase().includes(keyword);
+        });
+
+        hasil.forEach(function(item){
+            const pilihan = document.createElement('div');
+            pilihan.textContent = item.name;
+            pilihan.addEventListener('click', function(){
+                kecamatan.value = item.name;
+                hasilKecamatan.innerHTML = '';
+                idKecamatan.value = item.id;
+                errorKecamatan.textContent = '';
+
+            });
+            hasilKecamatan.appendChild(pilihan);
+        });
     });
 
     //Validasi form provinsi sebelum form dikirim
@@ -251,6 +336,16 @@ document.addEventListener('DOMContentLoaded', function(){
             valid = false;
         }else{
             errorKota.textContent = '';
+        }
+
+        if(idKecamatan.value === ''){
+            errorKecamatan.textContent = 'Silahkan pilih kecamatan dari yang tersedia';
+            if(valid){
+                kecamatan.focus();
+            }
+            valid = false;
+        }else{
+            errorKecamatan.textContent = '';
         }
 
         // Jika tidak valid

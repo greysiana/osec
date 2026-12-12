@@ -19,7 +19,7 @@
                     </a>
                     <h2>Input Data Pegawai</h2>
                 </div>
-                <form action="{{route('pegawai.store')}}" method="POST" enctype="multipart/form-data" novalidate>
+                <form action="{{route('pegawai.store')}}" method="POST" enctype="multipart/form-data" novalidate autocomplete="off">
                      @csrf
                     <div class="identitas">
                         <h3>A. Data Identitas</h3>
@@ -27,7 +27,10 @@
                             <label for="nama" class="nama_pegawai">Nama Pegawai</label>
                             <span>:</span>
                             <input type="text" id="nama" name="nama" value="{{old('nama')}}" placeholder="Masukan nama pegawai" maxlength="100" autocomplete="off" required>
-                        </div>                     
+                        </div>
+                        @error('nama')
+                            <small class="error-message">{{$message}}</small>
+                        @enderror                     
                         <div class="form-group input-foto">
                             <label for="foto">Foto</label>
                             <span>:</span>
@@ -105,10 +108,20 @@
                             <label for="kotaKabupaten">Kota / Kabupaten</label>
                             <span>:</span>
                             <div class="tempat-kota">
-                                <input type="text" name="kota_kabupaten" id="kotaKabupaten" value="{{old('kota_kabupaten')}}" placeholder="Pilih provinsi terlebih dahulu." autocomplete="off" disable required>
+                                <input type="text" name="kota_kabupaten" id="kotaKabupaten" value="{{old('kota_kabupaten')}}" placeholder="Pilih provinsi terlebih dahulu." autocomplete="off" disabled required>
                                 <input type="hidden" name="id_kabupaten" id="idKabupaten" value="{{old('id_kabupaten')}}">
                                 <div class="hasil-kota" id="hasilKota"></div>
                                 <small class="pesan-error" id=errorKota></small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="kecamatan">Kecamatan</label>
+                            <span>:</span>
+                            <div class="tempat-kecamatan">
+                                <input type="text" name="kecamatan" id="kecamatan" value="{{old('kecamatan')}}" placeholder="Pilih Kota atau Kabupaten terlebih dahulu." autocomplete="off" disabled required>
+                                <input type="hidden" name="id_kecamatan" id="idKecamatan" value="{{old('id_kecamatan')}}">
+                                <div class="hasil-kecamatan" id="hasilKecamatan"></div>
+                                <small class="pesan-error" id="errorKecamatan"></small>
                             </div>
                         </div>
                     </div>
@@ -124,7 +137,7 @@
                             <div class="custom-combobox" id="comboboxJabatan">
                                 <input type="hidden" name="id_jabatan" id="idJabatan" value="{{old('id_jabatan')}}">
                                 <button type="button" class="combobox-toggle" id="toggleJabatan">
-                                    <span id="teksJabatan">
+                                    <span id="teksJabatan" data-desktop="-- Pilih Jabatan --" data-mobile="-- Pilih --">
                                         @if(old('id_jabatan'))
                                             {{$jabatan->firstWhere('id_jabatan', old('id_jabatan'))?->nama_jabatan ?? '-- Pilih Jabatan --'}}
                                         @else
@@ -151,7 +164,7 @@
                             <div class="custom-combobox" id="comboboxStatusKepegawaian">
                                 <input type="hidden" name="status_kepegawaian" id="statusKepegawaian" value="{{old('status_kepegawaian')}}">
                                 <button type="button" class="combobox-toggle" id="toggleStatusKepegawaian">
-                                    <span id="teksStatusKepegawaian">
+                                    <span id="teksStatusKepegawaian" data-desktop="-- Pilih Status Kepegawaian --" data-mobile="-- Pilih --">
                                         @if(old('status_kepegawaian') == 'tetap')
                                             Pegawai Tetap 
                                         @elseif(old('status_kepegawaian') == 'kontrak')
@@ -180,7 +193,7 @@
                             <div class="custom-combobox" id="comboboxStatus">
                                 <input type="hidden" name="status" id="status" value="{{old('status')}}">
                                 <button type="button" class="combobox-toggle" id="toggleStatus">
-                                    <span id="teksStatus">
+                                    <span id="teksStatus" data-desktop="-- Pilih Status --" data-mobile="-- Pilih --">
                                         @if(old('status') == 'aktif') 
                                             Aktif 
                                         @elseif(old('status') == 'nonaktif') 
