@@ -83,8 +83,9 @@ class PegawaiController extends Controller
             'id_jabatan.required' => 'Jabatan wajib dipilih',
             'status_kepegawaian.required' => 'Status kepegawaian wajib dipilih.',
             'status.required' => 'Status wajib dipilih.',
-            'tanggal_masuk.required' => 'Tanggal masuk wajib diisi',
-            'password.min' => 'Password minimal 8 karakter',
+            'tanggal_masuk.required' => 'Tanggal masuk wajib diisi.',
+            'password.required' => 'Password wajib diisi.',
+            'password.min' => 'Password minimal 8 karakter.',
             'password.regex' => 'Password minimal 1 huruf besar dan minimal 1 tanda baca.',
             'password.confirmed' => 'Konfirmasi password tidak sesuai.',
         ]);

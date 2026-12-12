@@ -35,12 +35,19 @@ btnBatal.addEventListener('click', function(){
     form.querySelectorAll('select').forEach(function(select){
         select.selectedIndex = 0;
     });
+
+
     foto.value = '';
     gambarPreview.src = '';
     gambarPreview.style.display = 'none';
     namaFileTerpilih.textContent = 'No file chosen';
     fotoTemp.value = '';
     fotoTempName.value = '';
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 });
 
 
@@ -353,8 +360,10 @@ document.addEventListener('DOMContentLoaded', function(){
             event.preventDefault();
             if(idProvinsi.value === ''){
                 provinsi.focus();
-            }else{
+            }else if(idKabupaten.value === ''){
                 kotaKabupaten.focus();
+            }else if(idKecamatan.value === ''){
+                kecamatan.focus();
             }
         }
     });
