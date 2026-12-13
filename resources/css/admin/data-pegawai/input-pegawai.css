@@ -193,8 +193,17 @@
     z-index : 1001;
 }
 
+.container-input-pegawai .identitas .form-group .tempat-kelurahan .hasil-kelurahan{
+    position: absolute;
+    border: 1px solid black;
+    background: white;
+    cursor: pointer;
+    z-index: 1001;
+}
+
 .container-input-pegawai .identitas .form-group .tempat-provinsi .hasil-provinsi div:hover,
-.container-input-pegawai .identitas .form-group .tempat-kota .hasil-kota div:hover{
+.container-input-pegawai .identitas .form-group .tempat-kota .hasil-kota div:hover,
+.container-input-pegawai .identitas .form-group .tempat-kelurahan .hasil-kelurahan div:hover{
     background: navy;
     color: white;
 }
@@ -335,6 +344,11 @@
 
 .tanggal_masuk{
     width: 100%;
+}
+
+.alamat{
+    border: 1px solid black;
+    border-radius: 4px;
 }
 
 @media screen and (min-width: 768px) and (max-width: 900px) {

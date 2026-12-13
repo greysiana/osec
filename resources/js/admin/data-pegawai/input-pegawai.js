@@ -161,18 +161,26 @@ document.addEventListener('DOMContentLoaded', function(){
     const hasilProvinsi = document.getElementById('hasilProvinsi');
     const idProvinsi = document.getElementById('idProvinsi');
     const errorProvinsi = document.getElementById('errorProvinsi');
+
     const kotaKabupaten = document.getElementById('kotaKabupaten');
     const hasilKota = document.getElementById('hasilKota');
     const idKabupaten = document.getElementById('idKabupaten');
     const errorKota = document.getElementById('errorKota');
+
     const kecamatan = document.getElementById('kecamatan');
     const hasilKecamatan = document.getElementById('hasilKecamatan');
     const idKecamatan = document.getElementById('idKecamatan');
     const errorKecamatan = document.getElementById('errorKecamatan');
 
+    const kelurahan = document.getElementById('kelurahan');
+    const hasilKelurahan = document.getElementById('hasilKelurahan');
+    const idKelurahan = document.getElementById('idKelurahan');
+    const errorKelurahan = document.getElementById('errorKelurahan');
+
     let dataProvinsi = [];
     let daftarKota = [];
     let daftarKecamatan = [];
+    let daftarKelurahan = [];
     fetch('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')
     .then(function(response){
         return response.json();
@@ -194,16 +202,20 @@ document.addEventListener('DOMContentLoaded', function(){
         kotaKabupaten.value = '';
         idKabupaten.value = '';
         kotaKabupaten.disabled = true;
-        kotaKabupaten.placeholder = 'Pilih provinsi terlebih dahulu.';
         daftarKota = [];
         hasilKota.innerHTML = '';
 
         kecamatan.value = '';
         idKecamatan.value = '';
         kecamatan.disabled = true;
-        kecamatan.placeholder = 'Pilih kota atau kabupaten terlebih dahulu';
         daftarKecamatan = [];
         hasilKecamatan.innerHTML = '';
+
+        kelurahan.value = '';
+        idKelurahan.value = '';
+        kelurahan.disabled = true;
+        daftarKelurahan = [];
+        hasilKelurahan.innerHTML = '';
 
         if(keyword === ''){
             return;
@@ -252,9 +264,15 @@ document.addEventListener('DOMContentLoaded', function(){
         kecamatan.value = '';
         idKecamatan.value = '';
         kecamatan.disabled = true;
-        kecamatan.placeholder = "Pilih kota atau kabupaten terlebih dahulu. ";
         daftarKecamatan = [];
         kecamatan.innerHTML = '';
+
+        kelurahan.value = '';
+        idKelurahan.value = '';
+        kelurahan.disabled = true;
+        kelurahan.placeholder = "Pilih kecamatan terlebih dahulu";
+        daftarKelurahan = [];
+        kelurahan.innerHTML = '';
 
         if(keyword === ''){
             return;
@@ -301,6 +319,12 @@ document.addEventListener('DOMContentLoaded', function(){
         hasilKecamatan.innerHTML = '';
         idKecamatan.value = '';
 
+        kelurahan.value = '';
+        idKelurahan.value = '';
+        kelurahan.disabled = true;
+        daftarKelurahan = [];
+        kelurahan.innerHTML = '';
+
         if(keyword === ''){
             return;
         }
@@ -317,9 +341,54 @@ document.addEventListener('DOMContentLoaded', function(){
                 hasilKecamatan.innerHTML = '';
                 idKecamatan.value = item.id;
                 errorKecamatan.textContent = '';
-
+                ambilKelurahan(item.id);
             });
             hasilKecamatan.appendChild(pilihan);
+        });
+    });
+
+
+    function ambilKelurahan(idKecamatan){
+        fetch('https://www.emsifa.com/api-wilayah-indonesia/api/villages/' + idKecamatan + '.json')
+        .then(function(response){
+            console.log('Status response: ', response.status);
+            return response.json();
+        })
+        .then(function(data){
+            console.log('Data kelurahan: ', data);
+            daftarKelurahan = data;
+            kelurahan.disabled = false;
+            console.log('Status disabled: ', kelurahan.disabled);
+            kelurahan.placeholder = "Masukan nama kelurahan.";
+        })
+        .catch(function(error){
+            console.log('Data kelurahan yang diambil gagal : ', error);
+        });
+    }
+
+    kelurahan.addEventListener('input', function(){
+        const keyword = this.value.toLowerCase().trim();
+        hasilKelurahan.innerHTML = '';
+        idKelurahan.value = '';
+
+        if(keyword === ''){
+            return;
+        }
+
+        const hasil = daftarKelurahan.filter(function(item){
+            return item.name.toLowerCase().includes(keyword);
+        });
+
+        hasil.forEach(function(item){
+            const pilihan = document.createElement('div');
+            pilihan.textContent = item.name;
+            pilihan.addEventListener('click', function(){
+                kelurahan.value = item.name;
+                hasilKelurahan.innerHTML = '';
+                idKelurahan.value = item.id;
+                errorKelurahan.textContent = '';
+            });
+            hasilKelurahan.appendChild(pilihan);
         });
     });
 
@@ -346,13 +415,22 @@ document.addEventListener('DOMContentLoaded', function(){
         }
 
         if(idKecamatan.value === ''){
-            errorKecamatan.textContent = 'Silahkan pilih kecamatan dari yang tersedia';
+            errorKecamatan.textContent = 'Silahkan pilih kecamatan dari yang tersedia.';
             if(valid){
                 kecamatan.focus();
             }
             valid = false;
         }else{
             errorKecamatan.textContent = '';
+        }
+
+        if(idKelurahan.value === ''){
+            errorKelurahan.textContent = 'Silahkan pilih kelurahan dari yang tersedia.';
+            if(valid){
+                kelurahan.focus();
+            }
+        }else{
+            errorKelurahan.textContent = '';
         }
 
         // Jika tidak valid
@@ -364,6 +442,8 @@ document.addEventListener('DOMContentLoaded', function(){
                 kotaKabupaten.focus();
             }else if(idKecamatan.value === ''){
                 kecamatan.focus();
+            }else if(idKelurahan.value === ''){
+                kelurahan.focus();
             }
         }
     });

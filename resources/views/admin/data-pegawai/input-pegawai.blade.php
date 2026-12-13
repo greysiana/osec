@@ -30,7 +30,7 @@
                         </div>
                         @error('nama')
                             <small class="error-message">{{$message}}</small>
-                        @enderror                     
+                        @enderror                    
                         <div class="form-group input-foto">
                             <label for="foto">Foto</label>
                             <span>:</span>
@@ -124,6 +124,24 @@
                                 <small class="pesan-error" id="errorKecamatan"></small>
                             </div>
                         </div>
+                        <div class="form-group">
+                            <label for="kelurahan">Kelurahan</label>
+                            <span>:</span>
+                            <div class="tempat-kelurahan">
+                                <input type="text" name="kelurahan" id="kelurahan" value="{{old('kelurahan')}}" placeholder="Pilih kecamatan terlebih dahulu." autocomplete="off" disabled required>
+                                <input type="hidden" name="id_kelurahan" id="idKelurahan" value="{{old('id_kelurahan')}}">
+                                <div class="hasil-kelurahan" id="hasilKelurahan"></div>
+                                <small class="pesan-error" id="errorKelurahan"></small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="alamat">Alamat</label>
+                            <span>:</span>
+                            <textarea name="alamat" class="alamat" id="alamat" rows="2"></textarea>
+                        </div>
+                        @error('alamat')
+                            <small class="error-message">{{$message}}</small>
+                        @enderror
                     </div>
                     <div class="pendidikan">
                     </div>

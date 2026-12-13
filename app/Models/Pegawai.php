@@ -16,6 +16,8 @@ class Pegawai extends Model
         'provinsi',
         'kabupaten',
         'kecamatan',
+        'kelurahan',
+        'alamat',
         'tanggal_lahir',
         'id_jabatan',
         'kode_pegawai',
