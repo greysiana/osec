@@ -25,7 +25,9 @@
 .container-input-pegawai .identitas h4{
     font-weight: bold;
 }
-.container-input-pegawai .identitas, .container-input-pegawai .kepegawaian{
+.container-input-pegawai .identitas, 
+.container-input-pegawai .kepegawaian,
+.container-input-pegawai .pendidikan{
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -349,6 +351,24 @@
 .alamat{
     border: 1px solid black;
     border-radius: 4px;
+}
+
+@media screen and (max-width: 1070px) {
+    .container-input-pegawai .form-group{
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+    .container-input-pegawai .form-group .titik-dua,
+    .container-input-pegawai fieldset .span_jk,
+    .container-input-pegawai .form-group .span-password{
+        display: none;
+    }
+    .container-input-pegawai fieldset{
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
 }
 
 @media screen and (min-width: 768px) and (max-width: 900px) {

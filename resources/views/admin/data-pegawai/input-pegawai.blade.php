@@ -25,7 +25,7 @@
                         <h3>A. Data Identitas</h3>
                         <div class="form-group"> 
                             <label for="nama" class="nama_pegawai">Nama Pegawai</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <input type="text" id="nama" name="nama" value="{{old('nama')}}" placeholder="Masukan nama pegawai" maxlength="100" autocomplete="off" required>
                         </div>
                         @error('nama')
@@ -33,7 +33,7 @@
                         @enderror                    
                         <div class="form-group input-foto">
                             <label for="foto">Foto</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <div class="tempat-foto">
                                 <small class="keterangan_foto">Ukuran foto maksimal 2 MB.</small>
                                 <div class="preview-foto" id="previewFoto">
@@ -75,7 +75,7 @@
                         @enderror
                         <div class="form-group">
                             <label for="tempat_lahir">Tempat Lahir</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <div class="input-tempat-lahir">
                                 <small class="keterangan_tempat_lahir">Ketik minimal 2 huruf untuk menampilkan nama daerah.</small>
                                 <input type="text" name="tempat_lahir" id="tempat_lahir" value="{{old('tempat_lahir')}}" placeholder="Masukkan tempat lahir.." autocomplete="off" required>
@@ -86,7 +86,7 @@
                         <small class="error-message" id="errorTempatLahir"></small>
                         <div class="form-group">
                             <label for="tanggal_lahir">Tanggal Lahir</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <input type="text" id="tanggal_lahir" name="tanggal_lahir" value="{{old('tanggal_lahir')}}" placeholder="DD/MM/YYYY" autocomplete="off">
                         </div>
                         @error('tanggal_lahir')
@@ -95,7 +95,7 @@
                         <h4>Alamat Tinggal Sekarang</h4>
                         <div class="form-group">
                             <label for="provinsi">Provinsi</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <div class="tempat-provinsi">
                                 <small class="keterangan_tempat_provinsi">Ketik beberapa huruf, kemudian pilih nama provinsi.</small>
                                 <input type="text" name="provinsi" id="provinsi" value="{{old('provinsi')}}" placeholder="Ketik dan pilih nama provinsi." autocomplete="off" required>
@@ -106,7 +106,7 @@
                         </div>
                         <div class="form-group">
                             <label for="kotaKabupaten">Kota / Kabupaten</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <div class="tempat-kota">
                                 <input type="text" name="kota_kabupaten" id="kotaKabupaten" value="{{old('kota_kabupaten')}}" placeholder="Pilih provinsi terlebih dahulu." autocomplete="off" disabled required>
                                 <input type="hidden" name="id_kabupaten" id="idKabupaten" value="{{old('id_kabupaten')}}">
@@ -116,7 +116,7 @@
                         </div>
                         <div class="form-group">
                             <label for="kecamatan">Kecamatan</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <div class="tempat-kecamatan">
                                 <input type="text" name="kecamatan" id="kecamatan" value="{{old('kecamatan')}}" placeholder="Pilih Kota atau Kabupaten terlebih dahulu." autocomplete="off" disabled required>
                                 <input type="hidden" name="id_kecamatan" id="idKecamatan" value="{{old('id_kecamatan')}}">
@@ -126,7 +126,7 @@
                         </div>
                         <div class="form-group">
                             <label for="kelurahan">Kelurahan</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <div class="tempat-kelurahan">
                                 <input type="text" name="kelurahan" id="kelurahan" value="{{old('kelurahan')}}" placeholder="Pilih kecamatan terlebih dahulu." autocomplete="off" disabled required>
                                 <input type="hidden" name="id_kelurahan" id="idKelurahan" value="{{old('id_kelurahan')}}">
@@ -136,14 +136,33 @@
                         </div>
                         <div class="form-group">
                             <label for="alamat">Alamat</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <textarea name="alamat" class="alamat" id="alamat" rows="2"></textarea>
                         </div>
                         @error('alamat')
                             <small class="error-message">{{$message}}</small>
                         @enderror
+                        <div class="form-group">
+                            <label for="kode_pos">Kode Pos</label>
+                            <span class="titik-dua">:</span>
+                            <input type="text" name="kode_pos" id="kode_pos" autocomplete="off" value="{{old('kode_pos')}}">
+                        </div>
+                        @error('kode_pos')
+                            <small class="error-message">{{$message}}</small>
+                        @enderror
                     </div>
                     <div class="pendidikan">
+                        <h3>B. Data Pendidikan</h3>
+                        <div class="form-group">
+                            <label for="">Pendidikan Terakhir</label>
+                            <span class="titik-dua">:</span>
+                            <div class="jenjang-pendidikan">
+                                <input type="text" name="jenjang_pendidikan" id="jenjang_pendidikan" value="{{old('jenjang_pendidikan')}}" placeholder="ketik beberapa huruf dan pilih jenjang." autocomplete="off" required>
+                                <input type="hidden" name="id_jenjang" id="id_jenjang" value="{{old('id_jenjang')}}">
+                                <div class="hasil-jenjang" id="hasilJenjang"></div>
+                                <small class="pesan-error" id="errorJenjang"></small>
+                            </div>
+                        </div>
                     </div>
                     <div class="kontak">
                     </div>
@@ -151,7 +170,7 @@
                         <h3>D. Data Kepegawaian</h3>
                         <div class="form-group">
                             <label for="toggleJabatan">Jabatan</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <div class="custom-combobox" id="comboboxJabatan">
                                 <input type="hidden" name="id_jabatan" id="idJabatan" value="{{old('id_jabatan')}}">
                                 <button type="button" class="combobox-toggle" id="toggleJabatan">
@@ -178,7 +197,7 @@
                         @enderror
                         <div class="form-group">
                             <label for="toggleStatusKepegawaian">Status Pegawai</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <div class="custom-combobox" id="comboboxStatusKepegawaian">
                                 <input type="hidden" name="status_kepegawaian" id="statusKepegawaian" value="{{old('status_kepegawaian')}}">
                                 <button type="button" class="combobox-toggle" id="toggleStatusKepegawaian">
@@ -207,7 +226,7 @@
                         @enderror
                         <div class="form-group">
                             <label for="toggleStatus">Status</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <div class="custom-combobox" id="comboboxStatus">
                                 <input type="hidden" name="status" id="status" value="{{old('status')}}">
                                 <button type="button" class="combobox-toggle" id="toggleStatus">
@@ -233,7 +252,7 @@
                         @enderror
                         <div class="form-group">
                             <label for="tanggal_masuk">Tanggal Masuk</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <input class="tanggal_masuk" type="text" name="tanggal_masuk" id="tanggal_masuk" value="{{old('tanggal_masuk')}}" placeholder="DD/MM/YYYY" autocomplete="off">
                         </div>
                         @error('tanggal_masuk')
@@ -258,7 +277,7 @@
                         @enderror
                         <div class="form-group">
                             <label for="password_confirmation">Konfirmasi Password</label>
-                            <span>:</span>
+                            <span class="titik-dua">:</span>
                             <div class="pwd">
                                 <input type="password" name="password_confirmation" id="password_confirmation" required>
                                 <div class="mata">

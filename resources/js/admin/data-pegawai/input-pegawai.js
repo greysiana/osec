@@ -641,3 +641,56 @@ document.addEventListener('DOMContentLoaded', function(){
         });
     });
 });
+
+const kodePos = document.getElementById('kode_pos');
+kodePos.addEventListener('input', function(){
+    this.value = this.value.replace(/[^0-9]/g, '');
+});
+
+document.addEventListener('DOMContentLoaded', function(){
+    const jenjang_pendidikan = document.getElementById('jenjang_pendidikan');
+    const id_jenjang = document.getElementById('id_jenjang');
+    const hasilJenjang = document.getElementById('hasilJenjang');
+    const errorJenjang = document.getElementById('errorJenjang');
+
+    let daftarJenjang = [];
+
+    fetch('https://api.ibnuhabib.web.id/api/v1/schools/search?q=SURADE&limit=10')
+    .then(function(response){
+        return response.json();
+    })
+    .then(function(data){
+        daftarJenjang = data;
+        console.log('Respons API : ', data);
+    })
+    .catch(function(error){
+        console.log('Terjadi kesalahan:', error);
+    });
+
+    jenjang_pendidikan.addEventListener('input', function(){
+        const keyword = this.value.toLowerCase().trim();
+
+        hasilJenjang.innerHTML = '';
+        id_jenjang.value = '';
+
+        if(keyword === ''){
+            return;
+        }
+
+        const hasil = daftarJenjang.filter(function(item){
+            return item.name.toLowerCase().includes(keyword);
+        });
+
+        hasil.forEach(function(item){
+            const pilihan = document.createElement('div');
+            pilihan.textContent = item.name;
+            pilihan.addEventListener('click', function(){
+                jenjang_pendidikan.value = item.name;
+                id_jenjang.value = item.id;
+                hasilJenjang.innerHTML = '';
+                errorJenjang.textContent = '';
+            });
+            hasilJenjang.appendChild(pilihan);
+        });
+    });
+}); 
