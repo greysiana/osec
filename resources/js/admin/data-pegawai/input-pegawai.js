@@ -95,13 +95,13 @@ document.addEventListener('DOMContentLoaded', function(){
         const keyword = this.value.toLowerCase();
         tempatDipilihInput.value = '';
         hasilTempat.innerHTML = '';
-        if(keyword.length < 2){
+        if(keyword === ''){
             return;
         }
         const hasil = daftarKota.filter(function(kota){
             return kota.toLowerCase().includes(keyword);
         });
-        hasil.slice(0, 10).forEach(function(kota){
+        hasil.forEach(function(kota){
             const option = document.createElement('div');
             option.textContent = kota;
             option.classList.add('item-search');
@@ -647,15 +647,21 @@ kodePos.addEventListener('input', function(){
     this.value = this.value.replace(/[^0-9]/g, '');
 });
 
+const no_hp = document.getElementById('no_hp');
+no_hp.addEventListener('input', function(){
+    this.value = this.value.replace(/[^0-9]/g, '');
+});
+
 document.addEventListener('DOMContentLoaded', function(){
     const jenjang_pendidikan = document.getElementById('jenjang_pendidikan');
     const id_jenjang = document.getElementById('id_jenjang');
     const hasilJenjang = document.getElementById('hasilJenjang');
     const errorJenjang = document.getElementById('errorJenjang');
+    const jurusan = document.getElementById('jurusan');
 
     let daftarJenjang = [];
 
-    fetch('https://api.ibnuhabib.web.id/api/v1/schools/search?q=SURADE&limit=10')
+    fetch('/api/jenjang-pendidikan')
     .then(function(response){
         return response.json();
     })
@@ -673,6 +679,8 @@ document.addEventListener('DOMContentLoaded', function(){
         hasilJenjang.innerHTML = '';
         id_jenjang.value = '';
 
+        jurusan.disabled = true;
+
         if(keyword === ''){
             return;
         }
@@ -689,8 +697,34 @@ document.addEventListener('DOMContentLoaded', function(){
                 id_jenjang.value = item.id;
                 hasilJenjang.innerHTML = '';
                 errorJenjang.textContent = '';
+                if(jenjang_pendidikan.value === 'SMA' || jenjang_pendidikan === 'SMK' || jenjang_pendidikan === 'S1' || jenjang_pendidikan === 'S2' || jenjang_pendidikan === 'S3' || jenjang_pendidikan === 'Profesi'){
+                    jurusan.disabled = false;
+                    jurusan.placeholder = 'Masukan jurusan.';
+                }else{
+                    jurusan.disabled = true;
+                    jurusan.placeholder = 'Tidak perlu menginputkan jurusan.';
+                }
             });
             hasilJenjang.appendChild(pilihan);
         });
+    });
+
+    const form = jenjang_pendidikan.closest('form');
+    form.addEventListener('submit', function(event){
+        let valid = true;
+        if(id_jenjang.value === ''){
+            event.preventDefault();
+            errorJenjang.textContent = 'Silahkan pilih jenjang pendidikan dari daftar yang tersedia.';
+            valid = false;
+        }else{
+            errorJenjang.textContent = '';
+        }
+
+        if(!valid){
+            event.preventDefault();
+            if(id_jenjang.value === ''){
+                jenjang_pendidikan.focus();
+            }
+        }
     });
 }); 

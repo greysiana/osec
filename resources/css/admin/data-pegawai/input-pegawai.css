@@ -27,7 +27,8 @@
 }
 .container-input-pegawai .identitas, 
 .container-input-pegawai .kepegawaian,
-.container-input-pegawai .pendidikan{
+.container-input-pegawai .pendidikan,
+.container-input-pegawai .kontak{
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -43,9 +44,10 @@
 .container-input-pegawai .form-group .hasil-search{
     border: 1px solid black;
     position: absolute;
-    margin-top: 54px;
+    margin-top: 25px;
     background-color: white;
     cursor: pointer;
+    z-index: 1001;
 }
 .container-input-pegawai .form-group .hasil-search div:hover{
     background-color: navy;
@@ -181,7 +183,7 @@
 .container-input-pegawai .identitas .form-group .tempat-provinsi .hasil-provinsi{
     position: absolute;
     border: 1px solid black;
-    margin-top: 54px;
+    margin-top: 25px;
     background: white;
     cursor: pointer;
     z-index: 1001;
@@ -203,9 +205,19 @@
     z-index: 1001;
 }
 
+.container-input-pegawai .pendidikan .form-group .jenjang-pendidikan .hasil-jenjang{
+    position: absolute;
+    border: 1px solid black;
+    background: white;
+    cursor: pointer;
+    z-index: 1001;
+}
+
 .container-input-pegawai .identitas .form-group .tempat-provinsi .hasil-provinsi div:hover,
 .container-input-pegawai .identitas .form-group .tempat-kota .hasil-kota div:hover,
-.container-input-pegawai .identitas .form-group .tempat-kelurahan .hasil-kelurahan div:hover{
+.container-input-pegawai .identitas .form-group .tempat-kecamatan .hasil-kecamatan div:hover,
+.container-input-pegawai .identitas .form-group .tempat-kelurahan .hasil-kelurahan div:hover,
+.container-input-pegawai .pendidikan .form-group .jenjang-pendidikan .hasil-jenjang div:hover{
     background: navy;
     color: white;
 }
@@ -226,6 +238,17 @@
     cursor: pointer;
     height: 20px;
 }
+
+.jenjang-pendidikan{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hasil-jenjang{
+    margin-top: 25px;
+}
+
 #toggleStatusKepegawaian{
     width: 250px;
 }

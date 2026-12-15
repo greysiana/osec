@@ -77,8 +77,7 @@
                             <label for="tempat_lahir">Tempat Lahir</label>
                             <span class="titik-dua">:</span>
                             <div class="input-tempat-lahir">
-                                <small class="keterangan_tempat_lahir">Ketik minimal 2 huruf untuk menampilkan nama daerah.</small>
-                                <input type="text" name="tempat_lahir" id="tempat_lahir" value="{{old('tempat_lahir')}}" placeholder="Masukkan tempat lahir.." autocomplete="off" required>
+                                <input type="text" name="tempat_lahir" id="tempat_lahir" value="{{old('tempat_lahir')}}" placeholder="Ketik dan pilih nama tempat lahir." autocomplete="off" required>
                                 <input type="hidden" name="tempat_lahir_dipilih" id="tempat_lahir_dipilih" value="{{old('tempat_lahir_dipilih')}}">
                                 <div class="hasil-search" id="hasilTempatLahir"></div>
                             </div>
@@ -97,7 +96,6 @@
                             <label for="provinsi">Provinsi</label>
                             <span class="titik-dua">:</span>
                             <div class="tempat-provinsi">
-                                <small class="keterangan_tempat_provinsi">Ketik beberapa huruf, kemudian pilih nama provinsi.</small>
                                 <input type="text" name="provinsi" id="provinsi" value="{{old('provinsi')}}" placeholder="Ketik dan pilih nama provinsi." autocomplete="off" required>
                                 <input type="hidden" name="id_provinsi" id="idProvinsi" value="{{old('id_provinsi')}}">
                                 <div class="hasil-provinsi" id="hasilProvinsi"></div>
@@ -137,7 +135,7 @@
                         <div class="form-group">
                             <label for="alamat">Alamat</label>
                             <span class="titik-dua">:</span>
-                            <textarea name="alamat" class="alamat" id="alamat" rows="2"></textarea>
+                            <textarea name="alamat" class="alamat" id="alamat" rows="2" value="{{old('alamat')}}"></textarea>
                         </div>
                         @error('alamat')
                             <small class="error-message">{{$message}}</small>
@@ -154,17 +152,39 @@
                     <div class="pendidikan">
                         <h3>B. Data Pendidikan</h3>
                         <div class="form-group">
-                            <label for="">Pendidikan Terakhir</label>
+                            <label for="jenjang_pendidikan">Pendidikan Terakhir</label>
                             <span class="titik-dua">:</span>
                             <div class="jenjang-pendidikan">
-                                <input type="text" name="jenjang_pendidikan" id="jenjang_pendidikan" value="{{old('jenjang_pendidikan')}}" placeholder="ketik beberapa huruf dan pilih jenjang." autocomplete="off" required>
+                                <input type="text" name="jenjang_pendidikan" id="jenjang_pendidikan" value="{{old('jenjang_pendidikan')}}" placeholder="ketik huruf dan pilih jenjang." autocomplete="off" required>
                                 <input type="hidden" name="id_jenjang" id="id_jenjang" value="{{old('id_jenjang')}}">
                                 <div class="hasil-jenjang" id="hasilJenjang"></div>
                                 <small class="pesan-error" id="errorJenjang"></small>
                             </div>
                         </div>
+                        <div class="form-group">
+                            <label for="jurusan">Jurusan</label>
+                            <span class="titik-dua">:</span>
+                            <input type="text" name="jurusan" id="jurusan" autocomplete="off" value="{{old('jurusan')}}" disabled placeholder="Pilih pendidikan terakhir terlebih dahulu.">
+                        </div>
                     </div>
                     <div class="kontak">
+                        <h3>C. Kontak Pegawai</h3>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <span class="titik-dua">:</span>
+                            <input type="email" name="email" id="email" value="{{old('email')}}" autocomplete="off" placeholder="example@email.com">
+                        </div>
+                        @error('email')
+                            <small class="error-message">{{$message}}</small>
+                        @enderror
+                        <div class="form-group">
+                            <label for="no_hp">No Hp</label>
+                            <span class="titik-dua">:</span>
+                            <input type="text" name="no_hp" id="no_hp" value="{{old('no_hp')}}" placeholder="081234567891">
+                        </div>
+                        @error('no_hp')
+                            <small class="error-message">{{$message}}</small>
+                        @enderror
                     </div>
                     <div class="kepegawaian">
                         <h3>D. Data Kepegawaian</h3>
