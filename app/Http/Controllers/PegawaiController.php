@@ -21,7 +21,7 @@ class PegawaiController extends Controller
         $pegawaiTetap = Pegawai::where('status_kepegawaian','tetap')->count();
         $pegawaiKontrak = Pegawai::where('status_kepegawaian','kontrak')->count();
         $pegawaiMagang = Pegawai::where('status_kepegawaian','magang')->count();
-        return view('admin.data-pegawai', compact('pegawai', 'pegawaiTetap', 'pegawaiKontrak', 'pegawaiMagang'));
+        return view('admin.data-pegawai.data-pegawai', compact('pegawai', 'pegawaiTetap', 'pegawaiKontrak', 'pegawaiMagang'));
     }
 
     public function create()

@@ -1,12 +1,9 @@
-.container-content{
-    margin-left: 5%;
-}
-.container-content h2{
+.container-content h2{  
     text-align: center;
     font-size: 24px;
     font-weight: bold;
     color: navy;
-}
+} 
 .kategori-pegawai{
     display: flex;
     flex-direction: row;
@@ -86,6 +83,35 @@
     border: 2px solid navy;
     background-color: navy;
     color: white;
+}
+
+#pesanTidakDitemukan{
+    display: none;
+}
+
+#pesanTidakDitemukan td {
+    text-align: center;
+    padding: 20px;
+    color: red;
+}
+
+.tabel-data-pegawai .tabel-pegawai tbody tr td button{
+    background: navy;
+    padding: 10px;
+    border-radius: 10px;
+    color: white;
+}
+
+.tabel-data-pegawai .tabel-pegawai tbody tr td .baca{
+    background: green;
+}
+
+.tabel-data-pegawai .tabel-pegawai tbody tr td .ubah{
+    background: orange;
+}
+
+.tabel-data-pegawai .tabel-pegawai tbody tr td .hapus{
+    background: red;
 }
 
 @media screen and (max-width: 768px) {

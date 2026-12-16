@@ -13,7 +13,7 @@
     </head>
     <body> 
             <div class="container-input-pegawai">
-                <div class="header">
+                <div class="header-pegawai">
                     <a href="{{route('admin.data-pegawai')}}">
                         <button class="btn-kembali">Kembali</button>
                     </a>

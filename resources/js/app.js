@@ -4,4 +4,6 @@ import './hamburger.js';
 import './clickactive.js';
 import './login.js';
 import './admin/navbar.js';
+import './admin/navigation.js';
+import './admin/data-pegawai/data-pegawai.js';
 import './admin/data-pegawai/input-pegawai.js';
