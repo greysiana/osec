@@ -95,8 +95,39 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="kotak-data-pegawai">
-                    
+                <div class="daftar-card-pegawai">
+                    @forelse ($pegawai as $data)
+                        <div class="card-pegawai" data-nama="{{ $data->nama }}" data-jabatan="{{ $data->jabatan->nama_jabatan ?? '-' }}" data-status="{{ $data->status }}">           
+                            {{-- Foto Pegawai --}}
+                            <div class="foto-card">
+                                @if (!empty($data->foto))
+                                    <img
+                                        src="{{ asset('storage/' . $data->foto) }}"
+                                        alt="Foto {{ $data->nama }}"
+                                    >
+                                @else
+                                    <i class="fa-solid fa-user"></i>
+                                @endif
+                            </div>
+                            {{-- Informasi Pegawai --}}
+                            <div class="card-body">
+                                <h3>{{ $data->nama }}</h3>
+                                <div class="info-pegawai">
+                                    <span>Jabatan</span>
+                                    <span>:</span>
+                                    <span>{{ $data->jabatan->nama_jabatan ?? '-' }}</span>
+                                </div>
+                                <div class="info-pegawai">
+                                    <span>Status</span>
+                                    <span>:</span>
+                                    <span>{{ $data->status }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <p>Belum ada data pegawai.</p>
+                    @endforelse
+                    <p id="tidakDitemukan" style="display:none;">Data Pegawai tidak ditemukan.</p>
                 </div>
             </div>
         @endsection

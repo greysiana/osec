@@ -9,7 +9,7 @@ body, html{
 
     grid-template-areas: 
     "sidebar header"
-    "sidebar content";
+    "sidebar content";  
 
     width: 100%;
     min-height: 100vh;
@@ -144,20 +144,22 @@ body, html{
         justify-content: start;
     }
     
-    .sidebar{
+    .sidebar, .sidebar:hover{
+        grid-area: sidebar;
+        position: relative;
         display: flex;
-        align-items: end;
+        align-items: flex-end;
+        width: 100% !important;
         background: white;
-        padding-right: 15px;
+        padding: 15px;
+        box-sizing: border-box;
+        transition: none !important;
     }
 
     .navbar-admin-toggle span{
         background: navy;
     }
 
-    .sidebar{
-        position: relative;
-    }
 
     .menu-popup{
         display: none;
@@ -178,6 +180,5 @@ body, html{
         flex-direction: column;
         gap: 15px;
     }
-
 
 }
