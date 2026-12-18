@@ -67,10 +67,22 @@
     width: 100%;
     margin-top: 20px;
     padding: 0 20px;
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: auto;
+    margin-bottom: 50px;
+    display: flex;
+    justify-content: center;
 }
 
 .tabel-pegawai{
     width: 100%;
+}
+
+.tabel-pegawai thead{
+    position: sticky;
+    top: 0;
+    z-index: 2;
 }
 
 .tabel-pegawai th, .tabel-pegawai td{
@@ -100,6 +112,13 @@
     padding: 10px;
     border-radius: 10px;
     color: white;
+} 
+
+.tabel-data-pegawai .tabel-pegawai tbody tr td .baca,
+.tabel-data-pegawai .tabel-pegawai tbody tr td .ubah,
+.tabel-data-pegawai .tabel-pegawai tbody tr td .hapus{
+    margin-bottom: 10px;
+    width: 100px;
 }
 
 .tabel-data-pegawai .tabel-pegawai tbody tr td .baca{
@@ -112,6 +131,29 @@
 
 .tabel-data-pegawai .tabel-pegawai tbody tr td .hapus{
     background: red;
+}
+
+.foto-pegawai{
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: auto;
+}
+
+.tanpa-foto{
+    font-size: 11px;
+    color: grey;
+}
+
+@media screen and (max-width: 1033px) {
+    .kategori-pegawai{
+        margin-left: auto
+    }
+    .container-button-aksi{
+        margin-left: 30px;
+    }
 }
 
 @media screen and (max-width: 768px) {
@@ -151,5 +193,16 @@
     }
     .container-button-aksi input, .container-button-aksi button{
         width: 100%;
+    }
+    .tabel-data-pegawai .tabel-pegawai tbody tr td .baca,
+    .tabel-data-pegawai .tabel-pegawai tbody tr td .ubah,
+    .tabel-data-pegawai .tabel-pegawai tbody tr td .hapus{
+        margin-bottom: 10px;
+        width: 50px;
+        font-size: 12px;
+        margin-left: 0;
+    }
+    .tabel-data-pegawai{
+        display: none;
     }
 }

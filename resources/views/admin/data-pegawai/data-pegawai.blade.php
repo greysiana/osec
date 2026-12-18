@@ -47,6 +47,7 @@
                             <tr>
                                 <th>No</th> 
                                 <th>Nama</th>
+                                <th>Foto</th>
                                 <th>Jabatan</th>
                                 <th>Status</th>
                                 <th>Aksi</th>
@@ -57,6 +58,17 @@
                                 <tr>
                                     <td>{{$loop->iteration}}</td>
                                     <td>{{$data->nama}}</td>
+                                    <td>
+                                        @if($data->foto)
+                                            <img 
+                                                src="{{asset('storage/' . $data->foto)}}" 
+                                                alt="Foto {{ $data->nama}}"
+                                                class="foto-pegawai"
+                                            >
+                                        @else
+                                         <span class="tanpa-foto">Tidak ada foto</span>
+                                        @endif
+                                    </td>
                                     <td>{{$data->jabatan->nama_jabatan ?? '-' }}</td>
                                     <td>{{$data->status}}</td>
                                     <td>
@@ -76,12 +88,15 @@
                                 </tr>
                             @endforeach
                             <tr id="pesanTidakDitemukan">
-                                <td colspan="5">
+                                <td colspan="6">
                                     Data tidak berhasil ditemukan.
                                 </td>
                             </tr>
                         </tbody>
                     </table>
+                </div>
+                <div class="kotak-data-pegawai">
+                    
                 </div>
             </div>
         @endsection

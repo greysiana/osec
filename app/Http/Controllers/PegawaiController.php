@@ -16,6 +16,7 @@ class PegawaiController extends Controller
             'nama',
             'username',
             'id_jabatan',
+            'foto',
             'status'
         )->get();
         $pegawaiTetap = Pegawai::where('status_kepegawaian','tetap')->count();
